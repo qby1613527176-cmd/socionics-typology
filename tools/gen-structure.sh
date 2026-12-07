@@ -71,6 +71,10 @@ for k,(u,s) in enumerate(units):
     nmr=cfg.get(nx,{}).get('mustread','').replace('{S}',str(ns)).replace('{E}',str(ne)) if nx else '—'
     for i in range(s-1,R[u][1]):
         l=L[i]
+        if l.startswith('> **本步指令**（读段）'):
+            l="> **本步指令**（读段）：执行 `sed -n '%d,%dp' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。"%(s,e)
+        elif l.startswith('> **本步指令**（写盘＋校验）'):
+            l="> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-%s-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md %d %d`；无输出＝伪重读。"%(u,s,e)
         if l.startswith('| 地址 |'):
             l=re.sub(r'本单元 L\d+'+D+r'L\d+','本单元 L%d–L%d'%(s,e),l)
             l=re.sub(r'下一单元 \d\d/[^｜]*','下一单元 %s/%s'%(nx,nname) if nx else '下一单元 链尾',l)

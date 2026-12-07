@@ -21,7 +21,7 @@
  },
  "06": {
   "name": "Layer 1 逐题信号全提取",
-  "mustread": "14-scs-indicators/01｜14-scs-indicators/02｜08-dimensions/05｜22-reasoning-morphology"
+  "mustread": "references/14-scs-indicators/01｜references/14-scs-indicators/02｜references/08-dimensions/05｜references/22-reasoning-morphology"
  },
  "07": {
   "name": "Layer 1.1 功能识别/域错位/IND-DS",
@@ -29,15 +29,15 @@
  },
  "08": {
   "name": "Layer 1.2 逐题位置假设矩阵",
-  "mustread": "15-structured-notes｜08-dimensions/01｜14-scs-indicators/01｜08-dimensions/05"
+  "mustread": "references/15-structured-notes｜references/08-dimensions/01｜references/14-scs-indicators/01｜references/08-dimensions/05"
  },
  "09": {
   "name": "Layer 1.3 维度路线",
-  "mustread": "08-dimensions/01｜08-dimensions/05｜14-scs-indicators/01"
+  "mustread": "references/08-dimensions/01｜references/08-dimensions/05｜references/14-scs-indicators/01"
  },
  "10": {
   "name": "Layer 1.4 电荷路线与反转双读",
-  "mustread": "06-charges/02｜06-charges/01｜06-charges/03（M2 升必读）；按需：20-talanov-notes｜14-scs-indicators/02"
+  "mustread": "references/06-charges/02｜references/06-charges/01｜references/06-charges/03（M2 升必读）；按需：20-talanov-notes｜references/14-scs-indicators/02"
  },
  "11": {
   "name": "Layer 1.5 冲突/邻近关系预检",
@@ -45,39 +45,39 @@
  },
  "12": {
   "name": "Layer 1.6 题目间关联分析",
-  "mustread": "02-model-a/04-blocks-and-functions｜23-small-groups"
+  "mustread": "references/02-model-a/references/04-blocks-and-functions｜references/23-small-groups"
  },
  "13": {
   "name": "Phase B 与 Layer 2",
-  "mustread": "04-blocks｜22-reasoning-morphology"
+  "mustread": "references/04-blocks｜references/22-reasoning-morphology"
  },
  "14": {
   "name": "Layer 2.1 二分法全量分析",
-  "mustread": "05-dichotomies/reinin/12-summary-tables｜22-reasoning-morphology"
+  "mustread": "references/05-dichotomies/reinin/12-summary-tables｜references/22-reasoning-morphology"
  },
  "15": {
   "name": "Phase C 与 Layer 3",
-  "mustread": "02-model-a/03-full-structure｜05-dichotomies/reinin/12-summary-tables"
+  "mustread": "references/02-model-a/03-full-structure｜references/05-dichotomies/reinin/12-summary-tables"
  },
  "16": {
   "name": "Layer 3.5 候选筛选与对偶端点审计",
-  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果"
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果（非文件输入）"
  },
  "17": {
   "name": "Phase D 前置与 Layer 7",
-  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选）｜18-type-summaries｜07-quadras"
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选）｜references/18-type-summaries.md｜references/07-quadras.md"
  },
  "18": {
   "name": "Layer 5 16 型穷举排除",
-  "mustread": "types/model-a/{quadra}/{TYPE}.md（被排除型）｜03-imes/01~08"
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（被排除型）｜references/03-imes/01~08（区间展开）"
  },
  "19": {
   "name": "Layer 6 信道审计/镜面/语气/自检",
-  "mustread": "relations/README.md｜21-type-markers"
+  "mustread": "relations/README.md｜references/21-type-markers.md"
  },
  "20": {
   "name": "输出 报告模板与置信度标尺",
-  "mustread": "21-type-markers｜22-reasoning-morphology（探针设计）"
+  "mustread": "references/21-type-markers｜references/22-reasoning-morphology（探针设计）"
  },
  "21": {
   "name": "探针·理论附录·校准档案（工具区）",

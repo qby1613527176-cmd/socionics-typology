@@ -49,6 +49,9 @@ echo "== 5) 脚本无硬编码绝对路径 =="
 P=$(grep -cE "'/root/|/mnt/|/sdcard/" $(ls "$SKILL_DIR"/tools/*.sh | grep -v selfcheck.sh) 2>/dev/null | awk -F: '{s+=$2} END{print s+0}')
 [ "${P:-0}" -eq 0 ] && ok "tools/*.sh 无硬编码路径" || bad "脚本含硬编码路径 ${P} 处"
 
+echo "== 6) 每单元内联指令（读段/写盘）=="
+if python3 "$SKILL_DIR/tools/check-inline.py" "$F"; then ok "每单元含读段+写盘内联指令"; else bad "内联指令缺失"; fi
+
 echo
-[ "$FAIL" -eq 0 ] && echo "RESULT: PASS（§三十九·十一-5 五项全过）" || echo "RESULT: FAIL（$FAIL 项）"
+[ "$FAIL" -eq 0 ] && echo "RESULT: PASS（§三十九·十一-5 六项全过）" || echo "RESULT: FAIL（$FAIL 项）"
 exit $([ "$FAIL" -eq 0 ] && echo 0 || echo 1)
