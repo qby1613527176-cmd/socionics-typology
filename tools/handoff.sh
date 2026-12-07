@@ -2,7 +2,8 @@
 # handoff.sh <卷标识> <最后完成单元NN> [输出目录]
 # 生成会话交接单：自动填 版本/commit/已完成单元/下一指针
 set -euo pipefail
-VOL="${1:?卷标识}"; LAST="${2:?最后完成单元如 08}"; OUT="${3:-${AUDIT_DIR:-/root/workspace/session-audit}}"
+VOL="${1:?卷标识}"; LAST="${2:?最后完成单元如 08}"; SKILL_DIR="${SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+OUT="${3:-${AUDIT_DIR:-$SKILL_DIR/../session-audit}}"
 F="${DOC:-references/19-typing-workflow.md}"
 VER=$(grep -m1 '^### SCS 判型工作流' "$F" | sed -E 's/.*(v[0-9.]+).*/\1/')
 COMMIT=$(git -C "$(dirname "$F")/.." rev-parse --short HEAD 2>/dev/null || echo unknown)

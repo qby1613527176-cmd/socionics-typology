@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd "${SKILL_DIR:-/root/workspace/socionics-typology}"
+SKILL_DIR="${SKILL_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"; cd "$SKILL_DIR"
 F=references/19-typing-workflow.md
 declare -A DESC=(
  [07]="功能识别/域错位/IND-DS：逐题识别可能表征的功能"
@@ -51,9 +51,9 @@ PY
   fi
   sed -n "${S},${E}p" "$F" > /tmp/sim/U$NN-flow.txt
   L=$(wc -l < /tmp/sim/U$NN-flow.txt)
-  VER=$(AUDIT_DIR=${AUDIT_DIR:-/root/workspace/session-audit} bash tools/unit-verify.sh "$F" "$S" "$E" 2>&1 | tail -1)
+  VER=$(AUDIT_DIR=${AUDIT_DIR:-$PWD/../session-audit} bash tools/unit-verify.sh "$F" "$S" "$E" 2>&1 | tail -1)
   SAFE=$(echo "$NAME" | tr "/" "-")
-  MD="${AUDIT_DIR:-/root/workspace/session-audit}/SIMRUN-$NN-$SAFE.drill.md"
+  MD="${AUDIT_DIR:-$PWD/../session-audit}/SIMRUN-$NN-$SAFE.drill.md"
   cat > "$MD" <<EOF
 # SIMRUN（演练）· 单元 $NN（$NAME）
 
