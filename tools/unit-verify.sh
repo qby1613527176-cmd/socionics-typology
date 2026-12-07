@@ -10,7 +10,7 @@ if [ "$S" -lt 1 ] || [ "$E" -gt "$TOTAL" ] || [ "$S" -gt "$E" ]; then
 fi
 N=$((E-S+1)); FIRST=$(sed -n "${S}p" "$F"); LAST=$(sed -n "${E}p" "$F")
 BYTES=$(sed -n "${S},${E}p" "$F" | wc -c); MT=$(date -r "$F" '+%Y-%m-%d %H:%M:%S' 2>/dev/null || echo '-')
-LOG_DIR="${SESSION_DIR:-$PWD/session-audit}"; mkdir -p "$LOG_DIR"
+LOG_DIR="${SESSION_DIR:-${AUDIT_DIR:-$PWD/session-audit}}"; mkdir -p "$LOG_DIR"
 LINE="$F|$S-$E|$N|$BYTES|$MT|${FIRST:0:60}|${LAST:0:60}"
 printf '%s\n' "$LINE" | tee -a "$LOG_DIR/unit-verify.log"
 echo "✔ 行数=$N 字节=$BYTES 首行=${FIRST:0:50}"
