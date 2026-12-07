@@ -74,6 +74,9 @@ for k,(u,s) in enumerate(units):
         elif '⑤【下一步】必含四项' in l:
             l=re.sub(r'单元 \d\d/[^｜]*｜行段 L\d+'+D+r'L\d+｜命令 `sed -n \'\d+,\d+p\'',
                      "单元 %s/%s｜行段 L%d–L%d｜命令 `sed -n '%d,%dp'"%(nx,nname,ns,ne,ns,ne),l)
+            if '｜必读 ' in l and nx:
+                head=l.split('｜必读 ',1)[0]
+                l=head+'｜必读 '+nmr
         L[i]=l
 # §31
 try:
