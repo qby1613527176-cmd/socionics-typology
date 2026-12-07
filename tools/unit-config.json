@@ -21,7 +21,7 @@
  },
  "06": {
   "name": "Layer 1 逐题信号全提取",
-  "mustread": "references/14-scs-indicators/01｜references/14-scs-indicators/02｜references/08-dimensions/05｜references/22-reasoning-morphology"
+  "mustread": "references/14-scs-indicators/01-dimension-indicators.md｜references/14-scs-indicators/02-block-dichotomy-indicators.md｜references/08-dimensions/05-eglit-invariants.md｜references/22-reasoning-morphology.md"
  },
  "07": {
   "name": "Layer 1.1 功能识别/域错位/IND-DS",
