@@ -25,6 +25,9 @@ for k,(u,s) in enumerate(units):
     e=len(L)
     for j in range(s,len(L)):
         if not F[j] and L[j].startswith('# '): e=j;break
+    # 行段口径：末行＝下一标题前最后一个非空行（不含单元间空行）
+    while e-2 >= s-1 and L[e-2].strip()=='':
+        e-=1
     R[u]=(s,e)
 order=[u for u,_ in units]
 names={u:re.sub(r'^# \d\d\. ','',L[s-1]).strip() for u,s in units}
@@ -78,7 +81,9 @@ for k,(u,s) in enumerate(units):
         elif '⑤【下一步】必含四项' in l:
             l=re.sub(r'单元 \d\d/[^｜]*｜行段 L\d+'+D+r'L\d+｜命令 `sed -n \'\d+,\d+p\'',
                      "单元 %s/%s｜行段 L%d–L%d｜命令 `sed -n '%d,%dp'"%(nx,nname,ns,ne,ns,ne),l)
-            if '｜必读 ' in l and nx and nmr:
+            if nx=='21':
+                l='- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 21/探针·理论附录·校准档案（工具区·非执行单元）｜不写行段命令（按需查阅）｜必读 按需查阅；本区无执行契约'
+            elif '｜必读 ' in l and nx and nmr:
                 head=l.split('｜必读 ',1)[0]
                 l=head+'｜必读 '+nmr
         L[i]=l
