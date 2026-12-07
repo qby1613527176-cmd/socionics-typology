@@ -64,12 +64,12 @@ for k,(u,s) in enumerate(units):
     nmr=cfg.get(nx,{}).get('mustread','').replace('{S}',str(ns)).replace('{E}',str(ne)) if nx else '—'
     for i in range(s-1,R[u][1]):
         l=L[i]
-        if l.startswith('> **单元契约**'):
+        if l.startswith('| 地址 |'):
             l=re.sub(r'本单元 L\d+'+D+r'L\d+','本单元 L%d–L%d'%(s,e),l)
             l=re.sub(r'下一单元 \d\d/[^｜]*','下一单元 %s/%s'%(nx,nname) if nx else '下一单元 链尾',l)
-        elif l.startswith('> ① 重读流程段'):
+        elif l.startswith('| ① 重读流程段 |'):
             l=re.sub(r"sed -n '\d+,\d+p'","sed -n '%d,%dp'"%(s,e),l)
-        elif l.startswith('> ② 完整读必读'):
+        elif l.startswith('| ② 完整读必读 |'):
             l=re.sub(r'必读＝流程段 L\d+'+D+r'L\d+','必读＝流程段 L%d–L%d'%(s,e),l)
         elif '⑤【下一步】必含四项' in l:
             l=re.sub(r'单元 \d\d/[^｜]*｜行段 L\d+'+D+r'L\d+｜命令 `sed -n \'\d+,\d+p\'',
