@@ -3,6 +3,8 @@
 # 唯一真源=标题：重算单元行段并回填 契约/出口指针，重生成 §31 总表与 §34 覆盖表。
 # --check 只校验不写（退出码非0=有问题）
 set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export DSH_UNIT_CONFIG="${DSH_UNIT_CONFIG:-$SCRIPT_DIR/unit-config.json}"
 DOC="${1:-references/19-typing-workflow.md}"
 MODE="${2:-write}"
 python3 - "$DOC" "$MODE" <<'PY'
@@ -27,10 +29,12 @@ for k,(u,s) in enumerate(units):
 order=[u for u,_ in units]
 names={u:re.sub(r'^# \d\d\. ','',L[s-1]).strip() for u,s in units}
 cfg={}
-cfgpath=os.path.join(os.path.dirname(doc),'unit-config.json')
-if not os.path.exists(cfgpath):
-    cfgpath=os.path.join(os.path.dirname(os.path.abspath(__import__('__main__').__file__)),'unit-config.json')
-if os.path.exists(cfgpath): cfg=json.load(open(cfgpath,encoding='utf-8'))
+cfgpath=os.environ.get('DSH_UNIT_CONFIG','')
+if not cfgpath or not os.path.exists(cfgpath):
+    cand=os.path.join(os.path.dirname(doc),'unit-config.json')
+    cfgpath=cand if os.path.exists(cand) else ''
+if cfgpath and os.path.exists(cfgpath): cfg=json.load(open(cfgpath,encoding='utf-8'))
+print('config:',cfgpath or 'MISSING','keys:',len(cfg))
 D=r'[-\u2013\u2014]'
 errs=[]
 for u,s in units:
@@ -70,11 +74,11 @@ for k,(u,s) in enumerate(units):
         elif l.startswith('| ① 重读流程段 |'):
             l=re.sub(r"sed -n '\d+,\d+p'","sed -n '%d,%dp'"%(s,e),l)
         elif l.startswith('| ② 完整读必读 |'):
-            l=re.sub(r'必读＝流程段 L\d+'+D+r'L\d+','必读＝流程段 L%d–L%d'%(s,e),l)
+            l='| ② 完整读必读 | %s |'%mr
         elif '⑤【下一步】必含四项' in l:
             l=re.sub(r'单元 \d\d/[^｜]*｜行段 L\d+'+D+r'L\d+｜命令 `sed -n \'\d+,\d+p\'',
                      "单元 %s/%s｜行段 L%d–L%d｜命令 `sed -n '%d,%dp'"%(nx,nname,ns,ne,ns,ne),l)
-            if '｜必读 ' in l and nx:
+            if '｜必读 ' in l and nx and nmr:
                 head=l.split('｜必读 ',1)[0]
                 l=head+'｜必读 '+nmr
         L[i]=l

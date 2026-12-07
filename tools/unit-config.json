@@ -1,23 +1,86 @@
 {
-  "01": {"name":"§零·〇 执行铁律","mustread":"本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝流程段 L{S}–L{E}"},
-  "02": {"name":"§零 启动防护","mustread":"无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L{S}–L{E}"},
-  "03": {"name":"§零·一 解散对照表","mustread":"本单元无独立理论必读；必读＝流程段 L{S}–L{E}"},
-  "04": {"name":"§一 证据规则","mustread":"本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L{S}–L{E}"},
-  "05": {"name":"§二 流水线总览与 Phase A","mustread":"本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L{S}–L{E}"},
-  "06": {"name":"Layer 1 逐题信号全提取","mustread":"14-scs-indicators/01｜14-scs-indicators/02｜08-dimensions/05｜22-reasoning-morphology"},
-  "07": {"name":"Layer 1.1 功能识别/域错位/IND-DS","mustread":"本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L{S}–L{E}"},
-  "08": {"name":"Layer 1.2 逐题位置假设矩阵","mustread":"15-structured-notes｜08-dimensions/01｜14-scs-indicators/01｜08-dimensions/05"},
-  "09": {"name":"Layer 1.3 维度路线","mustread":"08-dimensions/01｜08-dimensions/05｜14-scs-indicators/01"},
-  "10": {"name":"Layer 1.4 电荷路线与反转双读","mustread":"06-charges/02｜06-charges/01｜06-charges/03（M2 升必读）"},
-  "11": {"name":"Layer 1.5 冲突/邻近关系预检","mustread":"本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L{S}–L{E}"},
-  "12": {"name":"Layer 1.6 题目间关联分析","mustread":"02-model-a/04-blocks-and-functions｜23-small-groups"},
-  "13": {"name":"Phase B 与 Layer 2","mustread":"04-blocks｜22-reasoning-morphology"},
-  "14": {"name":"Layer 2.1 二分法全量分析","mustread":"05-dichotomies/reinin/12-summary-tables｜22-reasoning-morphology"},
-  "15": {"name":"Phase C 与 Layer 3","mustread":"02-model-a/03-full-structure｜05-dichotomies/reinin/12-summary-tables"},
-  "16": {"name":"Layer 3.5 候选筛选与对偶端点审计","mustread":"types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果"},
-  "17": {"name":"Phase D 前置与 Layer 7","mustread":"types/model-a/{quadra}/{TYPE}.md（每候选）｜18-type-summaries｜07-quadras"},
-  "18": {"name":"Layer 5 16 型穷举排除","mustread":"types/model-a/{quadra}/{TYPE}.md（被排除型）｜03-imes/01~08"},
-  "19": {"name":"Layer 6 信道审计/镜面/语气/自检","mustread":"relations/README.md｜21-type-markers"},
-  "20": {"name":"输出 报告模板与置信度标尺","mustread":"21-type-markers｜22-reasoning-morphology（探针设计）"},
-  "21": {"name":"探针·理论附录·校准档案（工具区）","mustread":"按需查阅；无执行契约（本区非执行单元）"}
+ "01": {
+  "name": "§零·〇 执行铁律",
+  "mustread": "本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝流程段 L{S}–L{E}"
+ },
+ "02": {
+  "name": "§零 启动防护",
+  "mustread": "无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L{S}–L{E}"
+ },
+ "03": {
+  "name": "§零·一 解散对照表",
+  "mustread": "本单元无独立理论必读；必读＝流程段 L{S}–L{E}"
+ },
+ "04": {
+  "name": "§一 证据规则",
+  "mustread": "本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L{S}–L{E}"
+ },
+ "05": {
+  "name": "§二 流水线总览与 Phase A",
+  "mustread": "本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L{S}–L{E}"
+ },
+ "06": {
+  "name": "Layer 1 逐题信号全提取",
+  "mustread": "14-scs-indicators/01｜14-scs-indicators/02｜08-dimensions/05｜22-reasoning-morphology"
+ },
+ "07": {
+  "name": "Layer 1.1 功能识别/域错位/IND-DS",
+  "mustread": "本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L{S}–L{E}"
+ },
+ "08": {
+  "name": "Layer 1.2 逐题位置假设矩阵",
+  "mustread": "15-structured-notes｜08-dimensions/01｜14-scs-indicators/01｜08-dimensions/05"
+ },
+ "09": {
+  "name": "Layer 1.3 维度路线",
+  "mustread": "08-dimensions/01｜08-dimensions/05｜14-scs-indicators/01"
+ },
+ "10": {
+  "name": "Layer 1.4 电荷路线与反转双读",
+  "mustread": "06-charges/02｜06-charges/01｜06-charges/03（M2 升必读）；按需：20-talanov-notes｜14-scs-indicators/02"
+ },
+ "11": {
+  "name": "Layer 1.5 冲突/邻近关系预检",
+  "mustread": "本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L{S}–L{E}"
+ },
+ "12": {
+  "name": "Layer 1.6 题目间关联分析",
+  "mustread": "02-model-a/04-blocks-and-functions｜23-small-groups"
+ },
+ "13": {
+  "name": "Phase B 与 Layer 2",
+  "mustread": "04-blocks｜22-reasoning-morphology"
+ },
+ "14": {
+  "name": "Layer 2.1 二分法全量分析",
+  "mustread": "05-dichotomies/reinin/12-summary-tables｜22-reasoning-morphology"
+ },
+ "15": {
+  "name": "Phase C 与 Layer 3",
+  "mustread": "02-model-a/03-full-structure｜05-dichotomies/reinin/12-summary-tables"
+ },
+ "16": {
+  "name": "Layer 3.5 候选筛选与对偶端点审计",
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果"
+ },
+ "17": {
+  "name": "Phase D 前置与 Layer 7",
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（每候选）｜18-type-summaries｜07-quadras"
+ },
+ "18": {
+  "name": "Layer 5 16 型穷举排除",
+  "mustread": "types/model-a/{quadra}/{TYPE}.md（被排除型）｜03-imes/01~08"
+ },
+ "19": {
+  "name": "Layer 6 信道审计/镜面/语气/自检",
+  "mustread": "relations/README.md｜21-type-markers"
+ },
+ "20": {
+  "name": "输出 报告模板与置信度标尺",
+  "mustread": "21-type-markers｜22-reasoning-morphology（探针设计）"
+ },
+ "21": {
+  "name": "探针·理论附录·校准档案（工具区）",
+  "mustread": "按需查阅；无执行契约（本区非执行单元）"
+ }
 }
