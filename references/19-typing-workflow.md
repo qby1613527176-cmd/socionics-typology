@@ -1,4 +1,4 @@
-### SCS 判型工作流 v7.11.1——全量并行置信度框架
+### SCS 判型工作流 v7.11.2——全量并行置信度框架
 
 规则内嵌版 · 结构对抗制 · 材料中心 · 行为优先 · 对偶偏移防护 · 多信道独立验证 · 抗绕过硬化 · 认知缺陷治理 · 心理动力归因器 · 当步重读行号速查表
 
@@ -6,7 +6,7 @@
 
 ### 0.1 当前生效版本
 
-当前生效版本为 **v7.11.1（2026-12-23 单元13定稿版）**：在 v7.0 全量重构基础上，按三轮执行层审计完成单元 06/07 的口径统一（分层判定/检查点接入/评分锚点/证据单真源/IND-DS 公式/出口六动作）。
+当前生效版本为 **v7.11.2（2026-12-23 单元13终版）**：在 v7.0 全量重构基础上，按三轮执行层审计完成单元 06/07 的口径统一（分层判定/检查点接入/评分锚点/证据单真源/IND-DS 公式/出口六动作）。
 
 v6.3.1 的修改背景与校验结果：
 
@@ -339,6 +339,8 @@ C 级不得以“拒判”为由跳过规定输出；但上述输出义务也不
 
 以下历史记录保留原文，后续如需进一步重构呈现结构，将逐条对照并确保不删减其信息。
 
+> **版本：v7.11.2（2026-12-23）——单元 13 终版。** 两处核对：①13.0 执行门在 v7.11.1 已改为五位置（Phase B 段／Layer 2 段／13.4 第一、三、五步），现行文本无"四·1 与四·2"（仅版本历史引用旧词）；②13.4 开头"以下四步"改为"以下五步"（正文已含第五步预注册）。无其他改动。
+
 > **版本：v7.11.1（2026-12-23）——单元 13 定稿版。** 四处收口：①13.0 执行门由"四·1 与四·2"旧指针改为**五位置**（Phase B 段／Layer 2 段／13.4 第一、三、五步）；②13.10 验收条件扩为 **L2-A～L2-L 共 12 项**，并写入 L2-K 冻结未对照、L2-L 逐条记录、交叉对照留待 Phase C；③13.4 第五步加**证据计数边界**：预测对照只作一致性审计，一致不得自动增加独立证据票或置信度，仍按规则10 审共享来源；④13.5.5 加**降级门槛**：须有可追溯证据且能解释才降"待复核"，仅"可能如此"只登记竞争解释。
 
 > **版本：v7.11.0（2026-12-23）——单元 13 方法论增补版。** 两处方法论新增（用户裁定不加"可复算文本指标"）：①13.4 **第五步 形态预测预注册**：本层冻结"8 位置应见形态＋可推翻观察"，**明确不读 08 位置结果**；交叉对照**放 Phase C**（一致记支持、不一致红旗），**不得回改分数**；②13.5 **5.5 非类型解释清单**：题难/顺序疲劳/转写/语域/动机五种伪影逐条对照，能解释即降"待复核"；③13.7 增 L2-K（预注册表）/L2-L（伪影对照表）；13.8 审计项与 13.9 差异登记同步。
@@ -490,9 +492,9 @@ C 级不得以“拒判”为由跳过规定输出；但上述输出义务也不
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 01｜本单元 L487–L1048｜下一单元 02/§零 启动防护（先于一切分析）
-| ① 重读流程段 | `sed -n '487,1048p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝流程段 L487–L1048 |
+| 地址 | 单元 01｜本单元 L489–L1050｜下一单元 02/§零 启动防护（先于一切分析）
+| ① 重读流程段 | `sed -n '489,1050p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝流程段 L489–L1050 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-01-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -510,7 +512,7 @@ C 级不得以“拒判”为由跳过规定输出；但上述输出义务也不
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 01\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '487,1048p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '489,1050p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 执行期间,必须同时满足以下四项要求,缺一不可:
@@ -663,7 +665,7 @@ cat references/09-relations/README.md references/21-type-markers.md
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 01\.4 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-01-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 487 1048`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-01-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 489 1050`；无输出＝伪重读。
 
 
 > 本段接续 14 号稿第一段(总执行协议/启动读取 R0.0-R0.1/分步执行 R0.2 全集)。R0.3 起为每个单元的强制检查点体系,与 R0.6 必读文件表、R0.7 杀手题、R0.8 结构枚举、R0.9 对偶端点、R0.10 材料预检、R0.10b/R0.11 共同构成 §零·〇 执行铁律全量。以下按 GPT 01-第二版结构完整覆盖,自写措辞,保留全部编号、阈值、物证要求与版本标记。
@@ -1042,7 +1044,7 @@ R0.10 必须在以下事项全部完成之后执行:**R0.0 流程文档完整读
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
 - 检查点：检查点表须逐项覆盖 01.5 所列 CK-A~Q＋CK-B2；无假设期 CK-D 记 N/A（无假设期），不计入「连续两个单元反向证据为 0」红旗。
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 02/§零 启动防护（先于一切分析）｜行段 L1050–L1351｜命令 `sed -n '1050,1351p' references/19-typing-workflow.md`｜必读 无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L1050–L1351
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 02/§零 启动防护（先于一切分析）｜行段 L1052–L1353｜命令 `sed -n '1052,1353p' references/19-typing-workflow.md`｜必读 无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L1052–L1353
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-01-<单元名>.md`，再在回复中贴出
 
 ---
@@ -1053,9 +1055,9 @@ R0.10 必须在以下事项全部完成之后执行:**R0.0 流程文档完整读
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 02｜本单元 L1050–L1351｜下一单元 03/§零·一 解散对照表（规则路由）
-| ① 重读流程段 | `sed -n '1050,1351p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L1050–L1351 |
+| 地址 | 单元 02｜本单元 L1052–L1353｜下一单元 03/§零·一 解散对照表（规则路由）
+| ① 重读流程段 | `sed -n '1052,1353p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 无独立理论必读；仅需 09-relations/03-symmetric.md（准同一/幻影定义源）与 04-asymmetric.md（R0.5N 邻近带）；必读＝流程段 L1052–L1353 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-02-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -1075,7 +1077,7 @@ R0.10 必须在以下事项全部完成之后执行:**R0.0 流程文档完整读
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 02\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '1050,1351p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '1052,1353p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### ⛔ CP0.2｜判型记忆状态确认与历史档案隔离(v5.3 执行化)
@@ -1287,7 +1289,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 02\.7 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-02-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1050 1351`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-02-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1052 1353`；无输出＝伪重读。
 
 
 - 本节按执行时序组织(隔离→示例→判型史→信道→桥接→完成门),CP0.1~CP0.6 编号保留为锚点;
@@ -1345,7 +1347,7 @@ typing-protocol*
 ## 02.9 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 03/§零·一 解散对照表（规则路由）｜行段 L1353–L1560｜命令 `sed -n '1353,1560p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读；必读＝流程段 L1353–L1560
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 03/§零·一 解散对照表（规则路由）｜行段 L1355–L1562｜命令 `sed -n '1355,1562p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读；必读＝流程段 L1355–L1562
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-02-<单元名>.md`，再在回复中贴出
 
 ---
@@ -1356,9 +1358,9 @@ typing-protocol*
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 03｜本单元 L1353–L1560｜下一单元 04/§一 证据规则（规则 1–34 全文）
-| ① 重读流程段 | `sed -n '1353,1560p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读；必读＝流程段 L1353–L1560 |
+| 地址 | 单元 03｜本单元 L1355–L1562｜下一单元 04/§一 证据规则（规则 1–34 全文）
+| ① 重读流程段 | `sed -n '1355,1562p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读；必读＝流程段 L1355–L1562 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-03-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -1378,7 +1380,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 03\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '1353,1560p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '1355,1562p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 **执行方式**:进入某一阶段时,查找该阶段对应的规则编号,读取并执行这些规则的完整内容;不能只看本表中的简短名称。**本表是定位索引,不替代规则正文。**
@@ -1511,7 +1513,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 03\.3 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-03-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1353 1560`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-03-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1355 1562`；无输出＝伪重读。
 
 
 - 七组路由表(基础/v5.x/v5.17/v5.18–20/v5.28/v6.2/v5.21–v6.3 尾部并入)全部列齐,与原 §零·一 对照表及 GPT 03 稿一一对应,无规则编号遗漏、无执行阶段字段丢失;
@@ -1554,7 +1556,7 @@ typing-protocol*
 ## 03.5 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 04/§一 证据规则（规则 1–34 全文）｜行段 L1562–L2045｜命令 `sed -n '1562,2045p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L1562–L2045
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 04/§一 证据规则（规则 1–34 全文）｜行段 L1564–L2047｜命令 `sed -n '1564,2047p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L1564–L2047
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-03-<单元名>.md`，再在回复中贴出
 
 ---
@@ -1565,9 +1567,9 @@ typing-protocol*
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 04｜本单元 L1562–L2045｜下一单元 05/§二 流水线总览与 Phase A 逐题全量分析
-| ① 重读流程段 | `sed -n '1562,2045p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L1562–L2045 |
+| 地址 | 单元 04｜本单元 L1564–L2047｜下一单元 05/§二 流水线总览与 Phase A 逐题全量分析
+| ① 重读流程段 | `sed -n '1564,2047p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–34 全文）；必读＝流程段 L1564–L2047 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-04-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -1597,7 +1599,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 04\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '1562,2045p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '1564,2047p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 规则 1｜题目自带的功能标注只作话题指针
@@ -2026,7 +2028,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 04\.9 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-04-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1562 2045`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-04-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 1564 2047`；无输出＝伪重读。
 
 
 - 规则 1–34 编号/阈值/例外/触发条件/交叉引用全部保留,与原文可逐项对照(40%/50%/45%/30%/60%/75%/65%/55%、15–20 点、≥0.45/0.40/0.30、1.5 倍、×0.8、k≥2、补丁差≤2、额外封顶 25%、≥3/千字、≥15% 等);
@@ -2039,7 +2041,7 @@ typing-protocol*
 ## 04.10 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 05/§二 流水线总览与 Phase A 逐题全量分析｜行段 L2047–L2523｜命令 `sed -n '2047,2523p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L2047–L2523
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 05/§二 流水线总览与 Phase A 逐题全量分析｜行段 L2049–L2525｜命令 `sed -n '2049,2525p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L2049–L2525
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-04-<单元名>.md`，再在回复中贴出
 
 ---
@@ -2050,9 +2052,9 @@ typing-protocol*
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 05｜本单元 L2047–L2523｜下一单元 06/Layer 1 逐题信号全提取
-| ① 重读流程段 | `sed -n '2047,2523p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L2047–L2523 |
+| 地址 | 单元 05｜本单元 L2049–L2525｜下一单元 06/Layer 1 逐题信号全提取
+| ① 重读流程段 | `sed -n '2049,2525p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读（Phase A 理论文件在 Layer 1 单元按 R0.6 读取）；必读＝流程段 L2049–L2525 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-05-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -2070,7 +2072,7 @@ typing-protocol*
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 05\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '2047,2523p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '2049,2525p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 1.1 总体执行原则
@@ -2425,7 +2427,7 @@ v5.13.1 增补要求执行**双盲匿名比对**。具体操作应按 Layer 7 �
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 05\.6 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-05-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 2047 2523`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-05-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 2049 2525`；无输出＝伪重读。
 
 
 完成 Phase D 后,才能整理最终报告。输出至少应包含:
@@ -2516,7 +2518,7 @@ v5.13.1 增补要求执行**双盲匿名比对**。具体操作应按 Layer 7 �
 ## 05.9 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 06/Layer 1 逐题信号全提取｜行段 L2525–L3241｜命令 `sed -n '2525,3241p' references/19-typing-workflow.md`｜必读 references/14-scs-indicators/01-dimension-indicators.md｜references/14-scs-indicators/02-block-dichotomy-indicators.md｜references/08-dimensions/05-eglit-invariants.md｜references/22-reasoning-morphology.md
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 06/Layer 1 逐题信号全提取｜行段 L2527–L3243｜命令 `sed -n '2527,3243p' references/19-typing-workflow.md`｜必读 references/14-scs-indicators/01-dimension-indicators.md｜references/14-scs-indicators/02-block-dichotomy-indicators.md｜references/08-dimensions/05-eglit-invariants.md｜references/22-reasoning-morphology.md
 - 检查点：本单元须逐项输出 CK-A／CK-B／CK-C，CK-D 自 Layer 1 起恢复 0/N 计数（Phase A 内按首个方向性候选出现时点切换）；Phase A–D 各段按 R0.3.4 表调用 CK-K／CK-L／CK-B2 的适用项。
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-05-<单元名>.md`，再在回复中贴出
 
@@ -2528,8 +2530,8 @@ v5.13.1 增补要求执行**双盲匿名比对**。具体操作应按 Layer 7 �
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 06｜本单元 L2525–L3241｜下一单元 07/Layer 1.1 功能识别、域错位与 IND-DS
-| ① 重读流程段 | `sed -n '2525,3241p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 06｜本单元 L2527–L3243｜下一单元 07/Layer 1.1 功能识别、域错位与 IND-DS
+| ① 重读流程段 | `sed -n '2527,3243p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/14-scs-indicators/01-dimension-indicators.md｜references/14-scs-indicators/02-block-dichotomy-indicators.md｜references/08-dimensions/05-eglit-invariants.md｜references/22-reasoning-morphology.md |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-06-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -2550,7 +2552,7 @@ v5.13.1 增补要求执行**双盲匿名比对**。具体操作应按 Layer 7 �
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 06\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '2525,3241p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '2527,3243p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 1.1 每段执行门(§零·〇 R0.2/R0.3)
@@ -3055,7 +3057,7 @@ v5.13.1 增补要求执行**双盲匿名比对**。具体操作应按 Layer 7 �
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 06\.9 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-06-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 2525 3241`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-06-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 2527 3243`；无输出＝伪重读。
 
 
 同一功能的“没自信”必须进一步追问:不自信的是哪个环节?
@@ -3235,7 +3237,7 @@ R0.10 预检判定材料语言美学密度高(文学性／诗性／哲学／系�
 ## 06.14 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 07/Layer 1.1 功能识别、域错位与 IND-DS｜行段 L3243–L3774｜命令 `sed -n '3243,3774p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L3243–L3774
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 07/Layer 1.1 功能识别、域错位与 IND-DS｜行段 L3245–L3776｜命令 `sed -n '3245,3776p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L3245–L3776
 - 写盘：见契约③（§三十九·二）→ `<工作区>/session-audit/<卷>-06-<单元名>.md`；五件套先落盘再在回复中贴出，并附 §三十九·五 `tools/unit-verify.sh` 输出
 
 ---
@@ -3246,9 +3248,9 @@ R0.10 预检判定材料语言美学密度高(文学性／诗性／哲学／系�
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 07｜本单元 L3243–L3774｜下一单元 08/Layer 1.2 逐题位置假设矩阵
-| ① 重读流程段 | `sed -n '3243,3774p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L3243–L3774 |
+| 地址 | 单元 07｜本单元 L3245–L3776｜下一单元 08/Layer 1.2 逐题位置假设矩阵
+| ① 重读流程段 | `sed -n '3245,3776p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读（速判表内嵌于 Layer 1）；必读＝流程段 L3245–L3776 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-07-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -3266,7 +3268,7 @@ R0.10 预检判定材料语言美学密度高(文学性／诗性／哲学／系�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 07\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '3243,3774p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '3245,3776p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 1.1 本单元执行门(§零·〇 R0.2/R0.3)
@@ -3572,7 +3574,7 @@ Layer 1.1 的功能识别结果应当独立形成。后续步骤可以使用这�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 07\.6 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-07-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 3243 3774`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-07-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 3245 3776`；无输出＝伪重读。
 
 
 每道题按以下结构输出（**十字段模板，本层唯一规范结构**；上游 Layer 1 七栏表按其字段映射衔接，不另立第二套）：
@@ -3756,7 +3758,7 @@ Layer 1.1 完成后,应得到一份**逐题、多功能、八功能拟合度状�
 
 - **出口动作（按序，缺一不得放行）**：①阶段 MD 先写盘 → ②运行 `unit-verify.sh` 并贴回显 → ③执行修订后的语言纪律扫描并保存输出 → ④逐项填检查点表（含 CK-F/CK-P/CK-Q 与规则48 台账行号）→ ⑤五件套 → ⑥输出下一单元四项指针（与 08 契约逐字一致）；
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 08/Layer 1.2 逐题位置假设矩阵｜行段 L3776–L4322｜命令 `sed -n '3776,4322p' references/19-typing-workflow.md`｜必读 references/15-structured-notes｜references/08-dimensions/01｜references/14-scs-indicators/01｜references/08-dimensions/05
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 08/Layer 1.2 逐题位置假设矩阵｜行段 L3778–L4324｜命令 `sed -n '3778,4324p' references/19-typing-workflow.md`｜必读 references/15-structured-notes｜references/08-dimensions/01｜references/14-scs-indicators/01｜references/08-dimensions/05
 - 写盘：见契约③（§三十九·二）→ `<工作区>/session-audit/<卷>-07-<单元名>.md`；五件套先落盘再在回复中贴出，并附 §三十九·五 `tools/unit-verify.sh` 输出
 
 ### 10.1 语言纪律扫描执行块（v7.10.2，可定位可审计）
@@ -3779,8 +3781,8 @@ Layer 1.1 完成后,应得到一份**逐题、多功能、八功能拟合度状�
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 08｜本单元 L3776–L4322｜下一单元 09/Layer 1.3 维度路线
-| ① 重读流程段 | `sed -n '3776,4322p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 08｜本单元 L3778–L4324｜下一单元 09/Layer 1.3 维度路线
+| ① 重读流程段 | `sed -n '3778,4324p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/15-structured-notes｜references/08-dimensions/01｜references/14-scs-indicators/01｜references/08-dimensions/05 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-08-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -3799,7 +3801,7 @@ Layer 1.1 完成后,应得到一份**逐题、多功能、八功能拟合度状�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 08\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '3776,4322p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '3778,4324p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 本层是整个流程的关键修正之一:把"多假设"从候选类型层,下沉到 每题 × 每域 × 每位置 × 置信度。
@@ -4085,7 +4087,7 @@ D1–D4 是信息域编号,不是类型、维度或位置编号。每个信息�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 08\.9 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-08-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 3776 4322`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-08-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 3778 4324`；无输出＝伪重读。
 
 
 R1.2-V 是 v5.9 新增的 Layer 1.2 专属检查,**必须在位置向量形成后、Layer 3 聚合前执行**。本校验是配置 5/配置 6 红旗对**位置路线**的执行闭环——红旗不得只降电荷/置信度而放过判读源(治根因 #11:语域同形红旗注册后未反向校准位置路线判读)。
@@ -4316,7 +4318,7 @@ R1.2-V 语域依赖判据:
 ## 08.16 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 09/Layer 1.3 维度路线｜行段 L4324–L4800｜命令 `sed -n '4324,4800p' references/19-typing-workflow.md`｜必读 references/08-dimensions/01｜references/08-dimensions/05｜references/14-scs-indicators/01
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 09/Layer 1.3 维度路线｜行段 L4326–L4802｜命令 `sed -n '4326,4802p' references/19-typing-workflow.md`｜必读 references/08-dimensions/01｜references/08-dimensions/05｜references/14-scs-indicators/01
 - 写盘：见契约③（§三十九·二）→ `<工作区>/session-audit/<卷>-08-<单元名>.md`；五件套先落盘再在回复中贴出，并附 §三十九·五 `tools/unit-verify.sh` 输出
 
 ---
@@ -4327,8 +4329,8 @@ R1.2-V 语域依赖判据:
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 09｜本单元 L4324–L4800｜下一单元 10/Layer 1.4 电荷路线与反转双读
-| ① 重读流程段 | `sed -n '4324,4800p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 09｜本单元 L4326–L4802｜下一单元 10/Layer 1.4 电荷路线与反转双读
+| ① 重读流程段 | `sed -n '4326,4802p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/08-dimensions/01｜references/08-dimensions/05｜references/14-scs-indicators/01 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-09-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -4347,7 +4349,7 @@ R1.2-V 语域依赖判据:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 09\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '4324,4800p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '4326,4802p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 本层受 §零·〇 的 R0.2、R0.3 与 R0.2-g 约束。每次进入本层,执行三检门禁(源切片原文,强制):
@@ -4637,7 +4639,7 @@ Phase C 对一致性系数有完整规定:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 09\.8 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-09-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 4324 4800`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-09-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 4326 4802`；无输出＝伪重读。
 
 
 以下模板将原文的评分规则、证据过程和外挂机制合并为可复核产物。
@@ -4794,7 +4796,7 @@ E. 冻结与移交
 ## 09.12 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 10/Layer 1.4 电荷路线与反转双读｜行段 L4802–L5320｜命令 `sed -n '4802,5320p' references/19-typing-workflow.md`｜必读 references/06-charges/02｜references/06-charges/01｜references/06-charges/03（M2 升必读）；按需：20-talanov-notes｜references/14-scs-indicators/02
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 10/Layer 1.4 电荷路线与反转双读｜行段 L4804–L5322｜命令 `sed -n '4804,5322p' references/19-typing-workflow.md`｜必读 references/06-charges/02｜references/06-charges/01｜references/06-charges/03（M2 升必读）；按需：20-talanov-notes｜references/14-scs-indicators/02
 - 写盘：见契约③（§三十九·二）→ `<工作区>/session-audit/<卷>-09-<单元名>.md`；五件套先落盘再在回复中贴出，并附 §三十九·五 `tools/unit-verify.sh` 输出
 
 ---
@@ -4805,8 +4807,8 @@ E. 冻结与移交
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 10｜本单元 L4802–L5320｜下一单元 11/Layer 1.5 冲突/邻近关系预检（记录阶段）
-| ① 重读流程段 | `sed -n '4802,5320p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 10｜本单元 L4804–L5322｜下一单元 11/Layer 1.5 冲突/邻近关系预检（记录阶段）
+| ① 重读流程段 | `sed -n '4804,5322p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/06-charges/02｜references/06-charges/01｜references/06-charges/03（M2 升必读）；按需：20-talanov-notes｜references/14-scs-indicators/02 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-10-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -4829,7 +4831,7 @@ E. 冻结与移交
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 10\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '4802,5320p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '4804,5322p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 1.1 必读文件
@@ -5144,7 +5146,7 @@ SDR 双读表缺失时,相关负性语料不得进入决定性判据链。PSY �
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 10\.9 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-10-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 4802 5320`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-10-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 4804 5322`；无输出＝伪重读。
 
 
 以下模板把逐题评分、反转双读、档位声明及全 16 型对照串成可复核产物。
@@ -5314,7 +5316,7 @@ H. 冻结与移交
 ## 10.13 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 11/Layer 1.5 冲突/邻近关系预检（记录阶段）｜行段 L5322–L5676｜命令 `sed -n '5322,5676p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L5322–L5676
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 11/Layer 1.5 冲突/邻近关系预检（记录阶段）｜行段 L5324–L5678｜命令 `sed -n '5324,5678p' references/19-typing-workflow.md`｜必读 本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L5324–L5678
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-10-<单元名>.md`，再在回复中贴出
 
 ---
@@ -5325,9 +5327,9 @@ H. 冻结与移交
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 11｜本单元 L5322–L5676｜下一单元 12/Layer 1.6 题目间关联分析
-| ① 重读流程段 | `sed -n '5322,5676p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
-| ② 完整读必读 | 本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L5322–L5676 |
+| 地址 | 单元 11｜本单元 L5324–L5678｜下一单元 12/Layer 1.6 题目间关联分析
+| ① 重读流程段 | `sed -n '5324,5678p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| ② 完整读必读 | 本单元无独立理论必读（仅记录标签与信道，判定留待 Layer 3.5）；必读＝流程段 L5324–L5678 |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-11-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
 
@@ -5351,7 +5353,7 @@ H. 冻结与移交
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 11\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '5322,5676p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '5324,5678p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 1.1 本层输入
@@ -5552,7 +5554,7 @@ H. 冻结与移交
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 11\.7 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-11-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 5322 5676`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-11-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 5324 5678`；无输出＝伪重读。
 
 
 ```text
@@ -5670,7 +5672,7 @@ E. 检查点与移交
 ## 11.11 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 12/Layer 1.6 题目间关联分析｜行段 L5678–L6112｜命令 `sed -n '5678,6112p' references/19-typing-workflow.md`｜必读 references/02-model-a/04-blocks-and-functions｜references/23-small-groups
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 12/Layer 1.6 题目间关联分析｜行段 L5680–L6114｜命令 `sed -n '5680,6114p' references/19-typing-workflow.md`｜必读 references/02-model-a/04-blocks-and-functions｜references/23-small-groups
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-11-<单元名>.md`，再在回复中贴出
 
 ---
@@ -5681,8 +5683,8 @@ E. 检查点与移交
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 12｜本单元 L5678–L6112｜下一单元 13/Phase B 与 Layer 2 全卷级分析与功能—位置形态学
-| ① 重读流程段 | `sed -n '5678,6112p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 12｜本单元 L5680–L6114｜下一单元 13/Phase B 与 Layer 2 全卷级分析与功能—位置形态学
+| ① 重读流程段 | `sed -n '5680,6114p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/02-model-a/04-blocks-and-functions｜references/23-small-groups |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-12-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -5703,7 +5705,7 @@ E. 检查点与移交
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 12\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '5678,6112p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '5680,6114p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 > 适用规则:R0.2、R0.3、规则3、10、21、22。
@@ -6029,7 +6031,7 @@ E. 检查点与移交
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 12\.8 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-12-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 5678 6112`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-12-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 5680 6114`；无输出＝伪重读。
 
 
 完成 Layer 1.6 后,交付内容至少包括以下各项(该表用于整理交付物,不代表相关分析已实际执行或通过检查):
@@ -6106,7 +6108,7 @@ E. 检查点与移交
 ## 12.11 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 13/Phase B 与 Layer 2 全卷级分析与功能—位置形态学｜行段 L6114–L6491｜命令 `sed -n '6114,6491p' references/19-typing-workflow.md`｜必读 references/04-blocks.md｜references/22-reasoning-morphology.md｜references/15-structured-notes.md｜references/17-evaluatory-situational-notes.md
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 13/Phase B 与 Layer 2 全卷级分析与功能—位置形态学｜行段 L6116–L6493｜命令 `sed -n '6116,6493p' references/19-typing-workflow.md`｜必读 references/04-blocks.md｜references/22-reasoning-morphology.md｜references/15-structured-notes.md｜references/17-evaluatory-situational-notes.md
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-12-<单元名>.md`，再在回复中贴出
 
 ---
@@ -6117,8 +6119,8 @@ E. 检查点与移交
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 13｜本单元 L6114–L6491｜下一单元 14/Layer 2.1 二分法全量分析与 P/R 判据
-| ① 重读流程段 | `sed -n '6114,6491p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 13｜本单元 L6116–L6493｜下一单元 14/Layer 2.1 二分法全量分析与 P/R 判据
+| ① 重读流程段 | `sed -n '6116,6493p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/04-blocks.md｜references/22-reasoning-morphology.md｜references/15-structured-notes.md｜references/17-evaluatory-situational-notes.md |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-13-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -6141,7 +6143,7 @@ E. 检查点与移交
 
 > ⛔ **本步执行门**：本步同样适用 13.0 所列 R0.2/R0.3 要求——实际完成当步重读、按规则21 展示可复核过程、本步结束核对 CK-A/CK-B/CK-C；任一未过不得推进下一步。
 
-> **本步指令**（读段）：执行 `sed -n '6114,6491p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '6116,6493p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
@@ -6233,7 +6235,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 > 先问"这个功能的处理是意识性还是自动化、言语化还是非言语化、渴求式还是工具式",再谈内容匹配。形态与语义冲突时,形态优先。
 
-重构后必须执行以下四步。
+重构后必须执行以下五步。
 
 ### 第一步:确定观察单位
 
@@ -6406,7 +6408,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 13\.7 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-13-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6114 6491`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-13-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6116 6493`；无输出＝伪重读。
 
 
 完成本层后,应形成以下交付物:
@@ -6485,7 +6487,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 ## 13.11 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 14/Layer 2.1 二分法全量分析与 P/R 判据｜行段 L6493–L6802｜命令 `sed -n '6493,6802p' references/19-typing-workflow.md`｜必读 references/05-dichotomies/reinin/12-summary-tables｜references/22-reasoning-morphology
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 14/Layer 2.1 二分法全量分析与 P/R 判据｜行段 L6495–L6804｜命令 `sed -n '6495,6804p' references/19-typing-workflow.md`｜必读 references/05-dichotomies/reinin/12-summary-tables｜references/22-reasoning-morphology
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-13-<单元名>.md`，再在回复中贴出
 
 ---
@@ -6496,8 +6498,8 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 14｜本单元 L6493–L6802｜下一单元 15/Phase C 与 Layer 3 置信度聚合与 16 型综合评分
-| ① 重读流程段 | `sed -n '6493,6802p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 14｜本单元 L6495–L6804｜下一单元 15/Phase C 与 Layer 3 置信度聚合与 16 型综合评分
+| ① 重读流程段 | `sed -n '6495,6804p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/05-dichotomies/reinin/12-summary-tables｜references/22-reasoning-morphology |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-14-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -6520,7 +6522,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 14\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '6493,6802p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '6495,6804p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 > 适用:R0.2、R0.3、规则3、10、16②、21。
@@ -6710,7 +6712,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 14\.8 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-14-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6493 6802`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-14-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6495 6804`；无输出＝伪重读。
 
 
 正式交付至少包含以下结构:
@@ -6796,7 +6798,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 ## 14.11 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 15/Phase C 与 Layer 3 置信度聚合与 16 型综合评分｜行段 L6804–L7241｜命令 `sed -n '6804,7241p' references/19-typing-workflow.md`｜必读 references/02-model-a/03-full-structure｜references/05-dichotomies/reinin/12-summary-tables
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 15/Phase C 与 Layer 3 置信度聚合与 16 型综合评分｜行段 L6806–L7243｜命令 `sed -n '6806,7243p' references/19-typing-workflow.md`｜必读 references/02-model-a/03-full-structure｜references/05-dichotomies/reinin/12-summary-tables
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-14-<单元名>.md`，再在回复中贴出
 
 ---
@@ -6807,8 +6809,8 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 15｜本单元 L6804–L7241｜下一单元 16/Layer 3.5 候选筛选后的对称核验与对偶端点审计
-| ① 重读流程段 | `sed -n '6804,7241p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 15｜本单元 L6806–L7243｜下一单元 16/Layer 3.5 候选筛选后的对称核验与对偶端点审计
+| ① 重读流程段 | `sed -n '6806,7243p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/02-model-a/03-full-structure｜references/05-dichotomies/reinin/12-summary-tables |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-15-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -6829,7 +6831,7 @@ Phase B 是全卷级分析阶段。执行顺序固定为以下四步:
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 15\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '6804,7241p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '6806,7243p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 > 适用:R0.2、R0.3、规则3、10、16②、21、29、30,以及本层所引用的版本增补。
@@ -7133,7 +7135,7 @@ Layer 3.5 继续执行原文要求的候选位置表核验、唯一位置信号�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 15\.9 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-15-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6804 7241`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-15-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 6806 7243`；无输出＝伪重读。
 
 
 正式交付至少包含以下可复算产物(交互式"0/11"样式已剥离,勾选只为核对,不代表分析或流程门已自动通过):
@@ -7235,7 +7237,7 @@ Layer 3.5 继续执行原文要求的候选位置表核验、唯一位置信号�
 ## 15.13 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 16/Layer 3.5 候选筛选后的对称核验与对偶端点审计｜行段 L7243–L7706｜命令 `sed -n '7243,7706p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果（非文件输入）
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 16/Layer 3.5 候选筛选后的对称核验与对偶端点审计｜行段 L7245–L7708｜命令 `sed -n '7245,7708p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果（非文件输入）
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-15-<单元名>.md`，再在回复中贴出
 
 ---
@@ -7246,8 +7248,8 @@ Layer 3.5 继续执行原文要求的候选位置表核验、唯一位置信号�
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 16｜本单元 L7243–L7706｜下一单元 17/Phase D 前置与 Layer 7 亚型挂载与类型描述比对
-| ① 重读流程段 | `sed -n '7243,7706p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 16｜本单元 L7245–L7708｜下一单元 17/Phase D 前置与 Layer 7 亚型挂载与类型描述比对
+| ① 重读流程段 | `sed -n '7245,7708p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | types/model-a/{quadra}/{TYPE}.md（每候选/标签）｜relations/README.md｜R0.5 预检结果（非文件输入） |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-16-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -7270,7 +7272,7 @@ Layer 3.5 继续执行原文要求的候选位置表核验、唯一位置信号�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 16\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '7243,7706p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '7245,7708p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 本层目标
@@ -7586,7 +7588,7 @@ R0.5-P:审计准同一/幻影候选排名优势是否主要来自共享话语域
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 16\.11 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-16-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 7243 7706`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-16-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 7245 7708`；无输出＝伪重读。
 
 
 完成以上步骤后形成 Layer 3.5 正式交付物。**Layer 3.5 交付检查表**(执行时逐项勾选;勾选状态不证明材料已实际生成或核验):
@@ -7700,7 +7702,7 @@ Layer 3.5 不应被理解为"从 16 型里选前四名再简单比较",而是候
 ## 16.16 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 17/Phase D 前置与 Layer 7 亚型挂载与类型描述比对｜行段 L7708–L8131｜命令 `sed -n '7708,8131p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（每候选）｜references/18-type-summaries.md｜references/07-quadras.md
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 17/Phase D 前置与 Layer 7 亚型挂载与类型描述比对｜行段 L7710–L8133｜命令 `sed -n '7710,8133p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（每候选）｜references/18-type-summaries.md｜references/07-quadras.md
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-16-<单元名>.md`，再在回复中贴出
 
 ---
@@ -7711,8 +7713,8 @@ Layer 3.5 不应被理解为"从 16 型里选前四名再简单比较",而是候
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 17｜本单元 L7708–L8131｜下一单元 18/Layer 5 16 型穷举排除、反向义务与红队邻域
-| ① 重读流程段 | `sed -n '7708,8131p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 17｜本单元 L7710–L8133｜下一单元 18/Layer 5 16 型穷举排除、反向义务与红队邻域
+| ① 重读流程段 | `sed -n '7710,8133p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | types/model-a/{quadra}/{TYPE}.md（每候选）｜references/18-type-summaries.md｜references/07-quadras.md |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-17-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -7733,7 +7735,7 @@ Layer 3.5 不应被理解为"从 16 型里选前四名再简单比较",而是候
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 17\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '7708,8131p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '7710,8133p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 本层任务
@@ -7958,7 +7960,7 @@ Phase D 按既定顺序执行:前置(亚型事前挂载)→ Layer 7(候选类型
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 17\.8 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-17-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 7708 8131`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-17-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 7710 8133`；无输出＝伪重读。
 
 
 > **尾部并入(切片38 §三十二·十三)**。每个候选都必须完成 DCNH 逐位判定表——它与 Phase D 前置的亚型预登记是两个相关但不同的任务:前置先提出 D/C/N/H 假设,Layer 7 用实际材料逐位检验这些假设。
@@ -8125,7 +8127,7 @@ GPT 正文整句删除"按补丁数最少者裁决该簇归属"(仅 A4 以冲突
 ## 17.14 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 18/Layer 5 16 型穷举排除、反向义务与红队邻域｜行段 L8133–L8619｜命令 `sed -n '8133,8619p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（被排除型）｜references/03-imes/01~08（区间展开）
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 18/Layer 5 16 型穷举排除、反向义务与红队邻域｜行段 L8135–L8621｜命令 `sed -n '8135,8621p' references/19-typing-workflow.md`｜必读 types/model-a/{quadra}/{TYPE}.md（被排除型）｜references/03-imes/01~08（区间展开）
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-17-<单元名>.md`，再在回复中贴出
 
 ---
@@ -8136,8 +8138,8 @@ GPT 正文整句删除"按补丁数最少者裁决该簇归属"(仅 A4 以冲突
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 18｜本单元 L8133–L8619｜下一单元 19/Layer 6 信道审计/镜面协议/语气协议/一致性自检
-| ① 重读流程段 | `sed -n '8133,8619p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 18｜本单元 L8135–L8621｜下一单元 19/Layer 6 信道审计/镜面协议/语气协议/一致性自检
+| ① 重读流程段 | `sed -n '8135,8621p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | types/model-a/{quadra}/{TYPE}.md（被排除型）｜references/03-imes/01~08（区间展开） |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-18-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -8160,7 +8162,7 @@ GPT 正文整句删除"按补丁数最少者裁决该簇归属"(仅 A4 以冲突
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 18\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '8133,8619p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '8135,8621p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 本层的任务
@@ -8486,7 +8488,7 @@ CK-O 要求:对偶端类型被排除时,必须附上规则37 三要素,并证明
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 18\.11 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-18-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 8133 8619`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-18-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 8135 8621`；无输出＝伪重读。
 
 
 原始切片规定"16 型各给一行",但当前候选生成规则已扩展为五源候选并集,穷举表需要记录**完整 16 型的状态**,而不是只展示几个被排除者。
@@ -8613,7 +8615,7 @@ Layer 5 不是要求为剩余类型制造一套看似充分的排除理由,而�
 ## 18.15 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 19/Layer 6 信道审计/镜面协议/语气协议/一致性自检｜行段 L8621–L9027｜命令 `sed -n '8621,9027p' references/19-typing-workflow.md`｜必读 relations/README.md｜references/21-type-markers.md
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 19/Layer 6 信道审计/镜面协议/语气协议/一致性自检｜行段 L8623–L9029｜命令 `sed -n '8623,9029p' references/19-typing-workflow.md`｜必读 relations/README.md｜references/21-type-markers.md
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-18-<单元名>.md`，再在回复中贴出
 
 ---
@@ -8624,8 +8626,8 @@ Layer 5 不是要求为剩余类型制造一套看似充分的排除理由,而�
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 19｜本单元 L8621–L9027｜下一单元 20/输出 报告模板与置信度标尺
-| ① 重读流程段 | `sed -n '8621,9027p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 19｜本单元 L8623–L9029｜下一单元 20/输出 报告模板与置信度标尺
+| ① 重读流程段 | `sed -n '8623,9029p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | relations/README.md｜references/21-type-markers.md |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-19-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -8646,7 +8648,7 @@ Layer 5 不是要求为剩余类型制造一套看似充分的排除理由,而�
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 19\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '8621,9027p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '8623,9029p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 ### 本层处理四种风险
@@ -8836,7 +8838,7 @@ CK-I 的要求来自 R0.2 和 §零·〇 序位治理规则——它不是允许
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 19\.5 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-19-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 8621 9027`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-19-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 8623 9029`；无输出＝伪重读。
 
 
 目标是规范最终给被判型者看的文档,不是改变内部证据标准。原文原则:文字判型存在误判风险,镜面结构可能导致系统性偏差,本人拥有的自我信息通常多于判型者——交付文档应当谦逊、非攻击性,明确保留对方不同意的权利(判型伦理起源,用户反馈引语:"文档不要有攻击性,需要卑微些。")。
@@ -9021,7 +9023,7 @@ CK-I 的要求来自 R0.2 和 §零·〇 序位治理规则——它不是允许
 ## 19.11 出口与指针
 
 - 五件套：①检查点表 ②本单元结论 ③关键风险≥1 ④【需人裁决单选】A 放行／B 复核／C 作废重做 ⑤【下一步】
-- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 20/输出 报告模板与置信度标尺｜行段 L9029–L9419｜命令 `sed -n '9029,9419p' references/19-typing-workflow.md`｜必读 references/21-type-markers｜references/22-reasoning-morphology（探针设计）
+- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 20/输出 报告模板与置信度标尺｜行段 L9031–L9421｜命令 `sed -n '9031,9421p' references/19-typing-workflow.md`｜必读 references/21-type-markers｜references/22-reasoning-morphology（探针设计）
 - 写盘：五件套须先落 `<工作区>/session-audit/<卷>-19-<单元名>.md`，再在回复中贴出
 
 ---
@@ -9032,8 +9034,8 @@ CK-I 的要求来自 R0.2 和 §零·〇 序位治理规则——它不是允许
 
 | 项 | 内容 |
 |---|---|
-| 地址 | 单元 20｜本单元 L9029–L9419｜下一单元 21/探针、理论附录与校准档案（工具区·非执行单元）
-| ① 重读流程段 | `sed -n '9029,9419p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
+| 地址 | 单元 20｜本单元 L9031–L9421｜下一单元 21/探针、理论附录与校准档案（工具区·非执行单元）
+| ① 重读流程段 | `sed -n '9031,9421p' references/19-typing-workflow.md`（流程段用 sed；理论文件用裸 cat——读段形态见 §三十九·三。本工程稿调试时用实际文件路径替换该路径；部署为 skill 后即 `references/19-typing-workflow.md`） |
 | ② 完整读必读 | references/21-type-markers｜references/22-reasoning-morphology（探针设计） |
 | ③ 写盘 | `<工作区>/session-audit/<卷>-20-<单元名>.md`（五件套＋物证，见 §三十九·二） |
 | ④ 出口 | 见文末「出口与指针」；⑤【下一步】须含 单元／行段／命令／必读 四项 |
@@ -9054,7 +9056,7 @@ CK-I 的要求来自 R0.2 和 §零·〇 序位治理规则——它不是允许
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 20\.1 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（读段）：执行 `sed -n '9029,9419p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
+> **本步指令**（读段）：执行 `sed -n '9031,9421p' references/19-typing-workflow.md`（本单元全段）；物证＝命令回显首末行。命令由生成器维护，勿手改行号。
 
 
 每个输出单元仍受 §零·〇 R0.2/R0.3 约束:
@@ -9323,7 +9325,7 @@ CK-I 的要求来自 R0.2 和 §零·〇 序位治理规则——它不是允许
 
 > **本步定位**：`bash tools/section.sh references/19-typing-workflow.md '^## 20\.7 '`（锚点定位，输出即本步全文；不写行号）
 
-> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-20-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 9029 9419`；无输出＝伪重读。
+> **本步指令**（写盘＋校验）：先写 `<工作区>/session-audit/<卷>-20-<单元名>.md`（五件套＋物证），再执行 `bash tools/unit-verify.sh references/19-typing-workflow.md 9031 9421`；无输出＝伪重读。
 
 
 1. **报告必载 31–34(切片22 §十五·十二)**:独立信道数 k(规则32)、判型者校准(规则33)、多采样共识(规则34)与材料可判型度声明(规则5 关联)——已并入 R9/R28/R29/R30 与 §十一 各节,不重复定义;
@@ -10357,27 +10359,27 @@ C21-01 12.3 原前置(按原片体例,与 GPT 排 12.0→12.1→12.2→12.3 的�
 
 | 单元 | 校验锚点（grep） | 主段行号 | 必读（摘要） |
 |---|---|---|---|
-| 01 | `^# 01\. ` | 487–1048 | 本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝… |
-| 02 | `^# 02\. ` | 1050–1351 | 无独立理论必读；仅需 09-relations/03-s… |
-| 03 | `^# 03\. ` | 1353–1560 | 本单元无独立理论必读；必读＝流程段 L1353–L1560 |
-| 04 | `^# 04\. ` | 1562–2045 | 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–… |
-| 05 | `^# 05\. ` | 2047–2523 | 本单元无独立理论必读（Phase A 理论文件在 Lay… |
-| 06 | `^# 06\. ` | 2525–3241 | references/14-scs-indicators… |
-| 07 | `^# 07\. ` | 3243–3774 | 本单元无独立理论必读（速判表内嵌于 Layer 1）；必… |
-| 08 | `^# 08\. ` | 3776–4322 | references/15-structured-not… |
-| 09 | `^# 09\. ` | 4324–4800 | references/08-dimensions/01｜… |
-| 10 | `^# 10\. ` | 4802–5320 | references/06-charges/02｜ref… |
-| 11 | `^# 11\. ` | 5322–5676 | 本单元无独立理论必读（仅记录标签与信道，判定留待 Lay… |
-| 12 | `^# 12\. ` | 5678–6112 | references/02-model-a/04-blo… |
-| 13 | `^# 13\. ` | 6114–6491 | references/04-blocks.md｜refe… |
-| 14 | `^# 14\. ` | 6493–6802 | references/05-dichotomies/re… |
-| 15 | `^# 15\. ` | 6804–7241 | references/02-model-a/03-ful… |
-| 16 | `^# 16\. ` | 7243–7706 | types/model-a/{quadra}/{TYPE… |
-| 17 | `^# 17\. ` | 7708–8131 | types/model-a/{quadra}/{TYPE… |
-| 18 | `^# 18\. ` | 8133–8619 | types/model-a/{quadra}/{TYPE… |
-| 19 | `^# 19\. ` | 8621–9027 | relations/README.md｜referenc… |
-| 20 | `^# 20\. ` | 9029–9419 | references/21-type-markers｜r… |
-| 21 | `^# 21\. ` | 9421–9946 | 按需查阅；无执行契约（本区非执行单元） |
+| 01 | `^# 01\. ` | 489–1050 | 本单元无独立理论必读（R0.1 起点全读已覆盖）；必读＝… |
+| 02 | `^# 02\. ` | 1052–1353 | 无独立理论必读；仅需 09-relations/03-s… |
+| 03 | `^# 03\. ` | 1355–1562 | 本单元无独立理论必读；必读＝流程段 L1355–L1562 |
+| 04 | `^# 04\. ` | 1564–2047 | 本单元无独立理论必读（R0.1 起点全读已覆盖规则 1–… |
+| 05 | `^# 05\. ` | 2049–2525 | 本单元无独立理论必读（Phase A 理论文件在 Lay… |
+| 06 | `^# 06\. ` | 2527–3243 | references/14-scs-indicators… |
+| 07 | `^# 07\. ` | 3245–3776 | 本单元无独立理论必读（速判表内嵌于 Layer 1）；必… |
+| 08 | `^# 08\. ` | 3778–4324 | references/15-structured-not… |
+| 09 | `^# 09\. ` | 4326–4802 | references/08-dimensions/01｜… |
+| 10 | `^# 10\. ` | 4804–5322 | references/06-charges/02｜ref… |
+| 11 | `^# 11\. ` | 5324–5678 | 本单元无独立理论必读（仅记录标签与信道，判定留待 Lay… |
+| 12 | `^# 12\. ` | 5680–6114 | references/02-model-a/04-blo… |
+| 13 | `^# 13\. ` | 6116–6493 | references/04-blocks.md｜refe… |
+| 14 | `^# 14\. ` | 6495–6804 | references/05-dichotomies/re… |
+| 15 | `^# 15\. ` | 6806–7243 | references/02-model-a/03-ful… |
+| 16 | `^# 16\. ` | 7245–7708 | types/model-a/{quadra}/{TYPE… |
+| 17 | `^# 17\. ` | 7710–8133 | types/model-a/{quadra}/{TYPE… |
+| 18 | `^# 18\. ` | 8135–8621 | types/model-a/{quadra}/{TYPE… |
+| 19 | `^# 19\. ` | 8623–9029 | relations/README.md｜referenc… |
+| 20 | `^# 20\. ` | 9031–9421 | references/21-type-markers｜r… |
+| 21 | `^# 21\. ` | 9423–9948 | 按需查阅；无执行契约（本区非执行单元） |
 
 
 ### 三十一·二 行号表使用纪律
@@ -10699,343 +10701,343 @@ C21-01 12.3 原前置(按原片体例,与 GPT 排 12.0→12.1→12.2→12.3 的�
 
 | 行号区间 | 段 | 归属 |
 |---|---|---|
-| 487–488 | 01. §零·〇 执行铁律：全量召回 × 分步执行 × 检查点 | 执行单元 01 |
-| 489–508 | 01.0 本单元契约与执行门 | 单元内小节 |
-| 509–524 | 01.1 总执行协议 | 单元内小节 |
-| 525–583 | 01.2 启动阶段:先完成读取,再接触分析 | 单元内小节 |
-| 584–661 | 01.3 进入分析后的统一执行机制 | 单元内小节 |
-| 662–672 | 01.4 检查点体系、输出闸门与高危关系预登记（14 号稿 v2 续） | 单元内小节 |
-| 673–748 | 01.5 R0.3 每个单元的强制检查点 | 单元内小节 |
-| 749–761 | 01.6 执行状态与结论输出闸门 | 单元内小节 |
-| 762–806 | 01.7 高危关系预登记与候选构建 | 单元内小节 |
-| 807–815 | 01.8 必读速查、杀手题与材料预检：R0.6–R0.11（14 号稿 v2 续·终段） | 单元内小节 |
-| 816–848 | 01.9 R0.6 层必读文件速查总表(v5.3 新增,全流程必读文件集中清单) | 单元内小节 |
-| 849–872 | 01.10 R0.7 预注册杀手题(拆锚,先于材料分析) | 单元内小节 |
-| 873–892 | 01.11 R0.8 结构不可能性全解枚举(拆单侧裁定) | 单元内小节 |
-| 893–958 | 01.12 R0.10 材料可判型度预检(输出档位门) | 单元内小节 |
-| 959–976 | 01.13 R0.10b:信息缺口映射与定向补料 | 单元内小节 |
-| 977–993 | 01.14 R0.11 时序稳定性检查 | 单元内小节 |
-| 994–1017 | 01.15 本切片的执行结束条件 | 单元内小节 |
-| 1018–1033 | 01.16 与 GPT 01-第二版稿的差异处置登记(按"不减反增"口径) | 单元内小节 |
-| 1034–1040 | 01.17 本单元合并说明（历史记录） | 单元内小节 |
-| 1041–1049 | 01.18 出口与指针 | 单元内小节 |
-| 1050–1051 | 02. §零 启动防护（先于一切分析） | 执行单元 02 |
-| 1052–1073 | 02.0 本单元契约与执行门 | 单元内小节 |
-| 1074–1146 | 02.1 启动第一步（CP0.2）：先声明记忆隔离状态,再检查并隔离历史产物 | 单元内小节 |
-| 1147–1173 | 02.2 启动第二步（CP0.1）：检查示例与案例是否会污染当前答卷 | 单元内小节 |
-| 1174–1217 | 02.3 登记答卷人的既往判型史与标签信息 | 单元内小节 |
-| 1218–1245 | 02.4 登记本次判型的证据通道 | 单元内小节 |
-| 1246–1262 | 02.5 检查新旧规则的衔接,禁止自行挑选有利条款 | 单元内小节 |
-| 1263–1285 | 02.6 启动完成门:未通过,不进入实质性判型 | 单元内小节 |
-| 1286–1300 | 02.7 本节点执行结束条件 | 单元内小节 |
-| 1301–1344 | 02.8 补充:启动防护执行化细化与差异登记(按"不减反增"口径) | 单元内小节 |
-| 1345–1352 | 02.9 出口与指针 | 单元内小节 |
-| 1353–1354 | 03. §零·一 解散对照表（规则路由） | 执行单元 03 |
-| 1355–1376 | 03.0 本单元契约与执行门 | 单元内小节 |
-| 1377–1485 | 03.1 规则调用总表 | 单元内小节 |
-| 1486–1509 | 03.2 如何在实际判型中使用本表 | 单元内小节 |
-| 1510–1523 | 03.3 本切片执行结束条件 | 单元内小节 |
-| 1524–1553 | 03.4 补充:执行协议细化与全局核验(按"不减反增"口径) | 单元内小节 |
-| 1554–1561 | 03.5 出口与指针 | 单元内小节 |
-| 1562–1563 | 04. §一 证据规则（规则 1–34 全文） | 执行单元 04 |
-| 1564–1595 | 04.0 本单元契约与执行门 | 单元内小节 |
-| 1596–1689 | 04.1 规则 1–10:证据提取、竞争解释与置信度纪律 | 单元内小节 |
-| 1690–1785 | 04.2 规则 11–20:话语与行为、维度判读、候选审计及回溯协议 | 单元内小节 |
-| 1786–1843 | 04.3 规则 21–25：过程可复算、合读裁决、亚型验证、裁量声明与对抗样本 | 单元内小节 |
-| 1844–1934 | 04.4 规则 26–34：弱位降权、跨学派校准、言语块与双清单、行为锚定、对偶偏移、多信道与多采样 | 单元内小节 |
-| 1935–1953 | 04.5 新增文件交叉引用表 | 单元内小节 |
-| 1954–1983 | 04.6 本切片重构后的执行索引 | 单元内小节 |
-| 1984–2008 | 04.7 审查结论与全局整合核验项 | 单元内小节 |
-| 2009–2024 | 04.8 与原文逐字差异核对登记(按用户"不减反增"口径) | 单元内小节 |
-| 2025–2038 | 04.9 本切片执行结束条件 | 单元内小节 |
-| 2039–2046 | 04.10 出口与指针 | 单元内小节 |
-| 2047–2048 | 05. §二 流水线总览与 Phase A 逐题全量分析 | 执行单元 05 |
-| 2049–2068 | 05.0 本单元契约与执行门 | 单元内小节 |
-| 2069–2129 | 05.1 流水线总览:先并行分析,再聚合筛选 | 单元内小节 |
-| 2130–2259 | 05.2 Phase A:逐题全量分析 | 单元内小节 |
-| 2260–2288 | 05.3 Phase B:全卷级分析 | 单元内小节 |
-| 2289–2378 | 05.4 Phase C:聚合与候选筛选 | 单元内小节 |
-| 2379–2423 | 05.5 Phase D:候选深度比对 | 单元内小节 |
-| 2424–2473 | 05.6 终局输出与置信度限制 | 单元内小节 |
-| 2474–2502 | 05.7 重构后外挂规则核验表 | 单元内小节 |
-| 2503–2515 | 05.8 本切片执行结束条件 | 单元内小节 |
-| 2516–2524 | 05.9 出口与指针 | 单元内小节 |
-| 2525–2526 | 06. Layer 1 逐题信号全提取 | 执行单元 06 |
-| 2527–2548 | 06.0 本单元契约与执行门 | 单元内小节 |
-| 2549–2609 | 06.1 执行前置门:每个分析单元都必须通过 | 单元内小节 |
-| 2610–2635 | 06.2 必读文件:先读取,再开始判读 | 单元内小节 |
-| 2636–2743 | 06.3 第一遍:行为事件提取先行(v5.12) | 单元内小节 |
-| 2744–2835 | 06.4 第二遍:话语信号提取与七栏模板 | 单元内小节 |
-| 2836–2868 | 06.5 话题域速判:识别回答实际处理的信息 | 单元内小节 |
-| 2869–2961 | 06.6 形态学信号清单:重点观察“怎么答” | 单元内小节 |
-| 2962–3021 | 06.7 第八类信号源:言语气质(Pragmatic Tone,v5.12) | 单元内小节 |
-| 3022–3053 | 06.8 形态信号反例警示:禁止“强 X 弱 Y＝某位置”的捷径 | 单元内小节 |
-| 3054–3076 | 06.9 输入端／输出端自信度拆分:区分薄弱与观察／角色 | 单元内小节 |
-| 3077–3113 | 06.10 自贬式强形态的固定处置程序(v5.7;v5.8 补充) | 单元内小节 |
-| 3114–3185 | 06.11 本层输出与出口检查 | 单元内小节 |
-| 3186–3207 | 06.12 尾部条款并入登记与差异处置(按“不减反增”口径) | 单元内小节 |
-| 3208–3234 | 06.13 本切片执行结束条件 | 单元内小节 |
-| 3235–3242 | 06.14 出口与指针 | 单元内小节 |
-| 3243–3244 | 07. Layer 1.1 功能识别、域错位与 IND-DS | 执行单元 07 |
-| 3245–3264 | 07.0 本单元契约与执行门 | 单元内小节 |
-| 3265–3349 | 07.1 执行门与必读文件 | 单元内小节 |
-| 3350–3463 | 07.2 执行规程:逐题识别可能表征的功能 | 单元内小节 |
-| 3464–3493 | 07.3 域错位检查:规则 14 的强制回挂 | 单元内小节 |
-| 3494–3539 | 07.4 IND-DS:跨学派歧义词双标检查(v5.25 §二十六·二,尾部并入·强制) | 单元内小节 |
-| 3540–3570 | 07.5 反向证据与路线独立性 | 单元内小节 |
-| 3571–3677 | 07.6 标准输出模板 | 单元内小节 |
-| 3678–3706 | 07.7 过段检查点与放行条件 | 单元内小节 |
-| 3707–3722 | 07.8 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 3723–3754 | 07.9 本切片执行结束条件 | 单元内小节 |
-| 3755–3775 | 07.10 出口与指针 | 单元内小节 |
-| 3776–3777 | 08. Layer 1.2 逐题位置假设矩阵 | 执行单元 08 |
-| 3778–3797 | 08.0 本单元契约与执行门 | 单元内小节 |
-| 3798–3825 | 08.1 定位与诞生背景 | 单元内小节 |
-| 3826–3848 | 08.2 执行门:本单元必须独立完成 | 单元内小节 |
-| 3849–3880 | 08.3 必读文件与执行前准备 | 单元内小节 |
-| 3881–3919 | 08.4 执行规程一:先拆域,禁止跨域调和 | 单元内小节 |
-| 3920–3969 | 08.5 执行规程二:先于候选,枚举每个域的全部八个位置 | 单元内小节 |
-| 3970–4010 | 08.6 执行规程三:逐假设置信度与区分力校准 | 单元内小节 |
-| 4011–4042 | 08.7 逐题区分判词:禁止黑箱求和 | 单元内小节 |
-| 4043–4083 | 08.8 规则 15a/15a-2:强位与弱位双边对称审计 | 单元内小节 |
-| 4084–4143 | 08.9 R1.2-V:弱位读法的语域校验(出口强制检查) | 单元内小节 |
-| 4144–4184 | 08.10 补丁审计、反证与候选对称性 | 单元内小节 |
-| 4185–4200 | 08.11 篇幅形态:独立登记,不得直接定型 | 单元内小节 |
-| 4201–4252 | 08.12 最终聚合模板 | 单元内小节 |
-| 4253–4286 | 08.13 出口审计:进入 Layer 3 前逐项核对 | 单元内小节 |
-| 4287–4306 | 08.14 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 4307–4315 | 08.15 本切片执行结束条件 | 单元内小节 |
-| 4316–4323 | 08.16 出口与指针 | 单元内小节 |
-| 4324–4325 | 09. Layer 1.3 维度路线 | 执行单元 09 |
-| 4326–4345 | 09.0 本单元契约与执行门 | 单元内小节 |
-| 4346–4384 | 09.1 执行门:先重读,再分析,最后核验 | 单元内小节 |
-| 4385–4400 | 09.2 四维度定义与识别标记 | 单元内小节 |
-| 4401–4459 | 09.3 逐题 × 逐功能的独立评估流程 | 单元内小节 |
-| 4460–4552 | 09.4 外挂机制:触发时必须落到本层记录 | 单元内小节 |
-| 4553–4583 | 09.5 维度 profile 的示范 | 单元内小节 |
-| 4584–4607 | 09.6 Eglit 不变量速查:保留特征组合,不反推位置 | 单元内小节 |
-| 4608–4635 | 09.7 位置—维度交叉核验:移至 Phase C 执行 | 单元内小节 |
-| 4636–4722 | 09.8 本层最终输出模板 | 单元内小节 |
-| 4723–4747 | 09.9 检查点:把总则要求重新挂回 Layer 1.3 | 单元内小节 |
-| 4748–4784 | 09.10 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 4785–4793 | 09.11 本切片执行结束条件 | 单元内小节 |
-| 4794–4801 | 09.12 出口与指针 | 单元内小节 |
-| 4802–4803 | 10. Layer 1.4 电荷路线与反转双读 | 执行单元 10 |
-| 4804–4827 | 10.0 本单元契约与执行门 | 单元内小节 |
-| 4828–4861 | 10.1 执行门:本层开始前必须完成什么 | 单元内小节 |
-| 4862–4884 | 10.2 八个功能的正负电荷签名 | 单元内小节 |
-| 4885–4940 | 10.3 核心执行规程:每题 × 每功能 × 双方向 | 单元内小节 |
-| 4941–5002 | 10.4 CP-L1.4/M2:负性语境下的电荷反转双读 | 单元内小节 |
-| 5003–5035 | 10.5 两个原文示例的保留与校正 | 单元内小节 |
-| 5036–5054 | 10.6 CP-L1.4:电荷与语域分离 | 单元内小节 |
-| 5055–5112 | 10.7 全卷电荷路线内汇总后的档位声明 | 单元内小节 |
-| 5113–5142 | 10.8 与后续规则的衔接及冲突处理 | 单元内小节 |
-| 5143–5236 | 10.9 本层最终输出模板 | 单元内小节 |
-| 5237–5266 | 10.10 检查点:把总则重新挂回具体步骤 | 单元内小节 |
-| 5267–5304 | 10.11 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 5305–5313 | 10.12 本切片执行结束条件 | 单元内小节 |
-| 5314–5321 | 10.13 出口与指针 | 单元内小节 |
-| 5322–5323 | 11. Layer 1.5 冲突/邻近关系预检（记录阶段） | 执行单元 11 |
-| 5324–5349 | 11.0 本单元契约与执行门 | 单元内小节 |
-| 5350–5397 | 11.1 执行门:先登记事实,不得提前判型 | 单元内小节 |
-| 5398–5440 | 11.2 标签登记表:必须保存哪些字段 | 单元内小节 |
-| 5441–5480 | 11.3 外挂规则一:规则6——信道审计与专家反证分级 | 单元内小节 |
-| 5481–5505 | 11.4 外挂规则二:规则7——冲突镜面预检只登记触发状态 | 单元内小节 |
-| 5506–5526 | 11.5 外挂规则三:规则18 与规则19——为标签回溯保留入口 | 单元内小节 |
-| 5527–5550 | 11.6 外挂规则四:R0.5/R0.5N——标签预登记与候选关系检查的版本衔接 | 单元内小节 |
-| 5551–5611 | 11.7 最终输出模板 | 单元内小节 |
-| 5612–5630 | 11.8 本层检查点与放行标准 | 单元内小节 |
-| 5631–5659 | 11.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 5660–5669 | 11.10 本切片执行结束条件 | 单元内小节 |
-| 5670–5677 | 11.11 出口与指针 | 单元内小节 |
-| 5678–5679 | 12. Layer 1.6 题目间关联分析 | 执行单元 12 |
-| 5680–5701 | 12.0 本单元契约与执行门 | 单元内小节 |
-| 5702–5729 | 12.1 执行门:本层做什么、不做什么 | 单元内小节 |
-| 5730–5766 | 12.2 第一步:逐题表征提取 | 单元内小节 |
-| 5767–5877 | 12.3 第二步:四类关联分析 | 单元内小节 |
-| 5878–5929 | 12.4 第三步:同域合读——本层最重要的裁决环节 | 单元内小节 |
-| 5930–5964 | 12.5 尾部条款并入:教科书签名组合识别与言语位共振清单 | 单元内小节 |
-| 5965–5986 | 12.6 与后续规则的衔接:哪些现在做,哪些只能登记 | 单元内小节 |
-| 5987–6027 | 12.7 原始示例的保留与使用边界 | 单元内小节 |
-| 6028–6061 | 12.8 本层最终交付模板(交付核对表) | 单元内小节 |
-| 6062–6095 | 12.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 6096–6105 | 12.10 本切片执行结束条件 | 单元内小节 |
-| 6106–6113 | 12.11 出口与指针 | 单元内小节 |
-| 6114–6115 | 13. Phase B 与 Layer 2 全卷级分析与功能—位置形态学 | 执行单元 13 |
-| 6116–6137 | 13.0 本单元契约与执行门 | 单元内小节 |
-| 6138–6166 | 13.1 Phase B 总执行门 | 单元内小节 |
-| 6167–6189 | 13.2 Layer 2 必读文件与执行前提 | 单元内小节 |
-| 6190–6226 | 13.3 八位置形态速查与位置 7 双口径 | 单元内小节 |
-| 6227–6315 | 13.4 核心操作:先判形态,再判语义 | 单元内小节 |
-| 6316–6387 | 13.5 外挂规则:防止全卷形态被话语密度绑架 | 单元内小节 |
-| 6388–6404 | 13.6 认知风格与推理形态:不得自行补造判据 | 单元内小节 |
-| 6405–6430 | 13.7 Layer 2 的最终交付 | 单元内小节 |
-| 6431–6454 | 13.8 本层执行审计与待核验事项 | 单元内小节 |
-| 6455–6473 | 13.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 6474–6484 | 13.10 本切片执行结束条件 | 单元内小节 |
-| 6485–6492 | 13.11 出口与指针 | 单元内小节 |
-| 6493–6494 | 14. Layer 2.1 二分法全量分析与 P/R 判据 | 执行单元 14 |
-| 6495–6518 | 14.0 本单元契约与执行门 | 单元内小节 |
-| 6519–6549 | 14.1 执行门与必读文件 | 单元内小节 |
-| 6550–6600 | 14.2 执行规程:15 组 × 两极分别评分 | 单元内小节 |
-| 6601–6620 | 14.3 原文评分格式:保留两极并列 | 单元内小节 |
-| 6621–6644 | 14.4 与旧 Layer 6 的区别:禁止把全量分析变成候选验证 | 单元内小节 |
-| 6645–6663 | 14.5 高价值判据:只能作为文本指纹,不能替代逐项评分 | 单元内小节 |
-| 6664–6689 | 14.6 冲突对共享的 7 项二分法:区分度为零 | 单元内小节 |
-| 6690–6708 | 14.7 P/R 判据:必须回到必读文件 | 单元内小节 |
-| 6709–6752 | 14.8 输出模板:每组均须可复算 | 单元内小节 |
-| 6753–6786 | 14.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 6787–6795 | 14.10 本切片执行结束条件 | 单元内小节 |
-| 6796–6803 | 14.11 出口与指针 | 单元内小节 |
-| 6804–6805 | 15. Phase C 与 Layer 3 置信度聚合与 16 型综合评分 | 执行单元 15 |
-| 6806–6827 | 15.0 本单元契约与执行门 | 单元内小节 |
-| 6828–6861 | 15.1 Phase C 总执行门:只有全部路线完成后才能聚合 | 单元内小节 |
-| 6862–6890 | 15.2 第一步:冻结原始输入,建立 16 型映射底表 | 单元内小节 |
-| 6891–6935 | 15.3 第二步:执行原始聚合公式 | 单元内小节 |
-| 6936–6988 | 15.4 第三步:建立证据污染横账——聚合不能只看原始置信度 | 单元内小节 |
-| 6989–7031 | 15.5 第四步:行为—话语双清单聚合——不得混合求和 | 单元内小节 |
-| 7032–7060 | 15.6 第五步:位置路线与维度路线交叉验证 | 单元内小节 |
-| 7061–7109 | 15.7 第六步:16 型排序与候选筛选 | 单元内小节 |
-| 7110–7131 | 15.8 筛选完成后,哪些义务仍然不能省略? | 单元内小节 |
-| 7132–7159 | 15.9 Layer 3 最终交付清单 | 单元内小节 |
-| 7160–7180 | 15.10 源文件一致性审计:本片必须显式登记的风险 | 单元内小节 |
-| 7181–7225 | 15.11 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 7226–7234 | 15.12 本切片执行结束条件 | 单元内小节 |
-| 7235–7242 | 15.13 出口与指针 | 单元内小节 |
-| 7243–7244 | 16. Layer 3.5 候选筛选后的对称核验与对偶端点审计 | 执行单元 16 |
-| 7245–7268 | 16.0 本单元契约与执行门 | 单元内小节 |
-| 7269–7323 | 16.1 本层定位与强制执行门 | 单元内小节 |
-| 7324–7356 | 16.2 阶段边界:候选集与高危预检不能混为一谈 | 单元内小节 |
-| 7357–7381 | 16.3 步骤 1:模型 A 八位置表登记与核验 | 单元内小节 |
-| 7382–7409 | 16.4 步骤 2:候选正式筛选与边界扩展 | 单元内小节 |
-| 7410–7426 | 16.5 步骤 2.5:唯一位置信号反向枚举 | 单元内小节 |
-| 7427–7439 | 16.6 步骤 3:候选一致性自检与对称构建 | 单元内小节 |
-| 7440–7471 | 16.7 步骤 3.5:对偶端点预注册与规则 31 检验 | 单元内小节 |
-| 7472–7554 | 16.8 步骤 4:七类高危关系全查与 R0.12 缺席者审计 | 单元内小节 |
-| 7555–7567 | 16.9 步骤 5:密集话语位点与行为主导位的双通道核验 | 单元内小节 |
-| 7568–7584 | 16.10 步骤 6:披露标签与候选关系核验 | 单元内小节 |
-| 7585–7612 | 16.11 进入 Phase D 的放行条件 | 单元内小节 |
-| 7613–7632 | 16.12 来源冲突与跨片核对项（非阻断）(A1–A12 保留,不擅自改写) | 单元内小节 |
-| 7633–7641 | 16.13 本层关键结论 | 单元内小节 |
-| 7642–7690 | 16.14 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 7691–7699 | 16.15 本切片执行结束条件 | 单元内小节 |
-| 7700–7707 | 16.16 出口与指针 | 单元内小节 |
-| 7708–7709 | 17. Phase D 前置与 Layer 7 亚型挂载与类型描述比对 | 执行单元 17 |
-| 7710–7731 | 17.0 本单元契约与执行门 | 单元内小节 |
-| 7732–7758 | 17.1 本层的执行边界与必过闸门 | 单元内小节 |
-| 7759–7807 | 17.2 Phase D 前置:先挂载四种 DCNH 亚型假设 | 单元内小节 |
-| 7808–7839 | 17.3 Layer 7 必读材料与固定比对顺序 | 单元内小节 |
-| 7840–7874 | 17.4 候选不少于 3 个时:强制双盲匿名逐位比对 | 单元内小节 |
-| 7875–7901 | 17.5 7-2:每个候选的最低逐字比对义务 | 单元内小节 |
-| 7902–7932 | 17.6 7-3:对称贴附义务与最少补丁裁决 | 单元内小节 |
-| 7933–7956 | 17.7 §三十二·十二:位置语法差分表强制挂接 | 单元内小节 |
-| 7957–7984 | 17.8 DCNH 逐位四步:固定输出物 | 单元内小节 |
-| 7985–8014 | 17.9 矛盾处理、候选对称性与排序纪律 | 单元内小节 |
-| 8015–8041 | 17.10 Layer 7 最终交付清单 | 单元内小节 |
-| 8042–8067 | 17.11 来源冲突与跨片核对项（非阻断）(A1–A8 保留,不擅自改写) | 单元内小节 |
-| 8068–8115 | 17.12 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 8116–8124 | 17.13 本切片执行结束条件 | 单元内小节 |
-| 8125–8132 | 17.14 出口与指针 | 单元内小节 |
-| 8133–8134 | 18. Layer 5 16 型穷举排除、反向义务与红队邻域 | 执行单元 18 |
-| 8135–8158 | 18.0 本单元契约与执行门 | 单元内小节 |
-| 8159–8212 | 18.1 本层定位、执行门与必读文件 | 单元内小节 |
-| 8213–8241 | 18.2 步骤一:冻结 16 型全集与当前候选状态 | 单元内小节 |
-| 8242–8269 | 18.3 步骤二:逐型寻找实质矛盾,而不是填写印象 | 单元内小节 |
-| 8270–8307 | 18.4 步骤三:逐条执行否决合法性检查 | 单元内小节 |
-| 8308–8337 | 18.5 步骤四:非言语主导候选保护——规则40 与 CK-N | 单元内小节 |
-| 8338–8372 | 18.6 步骤五:规则37——排除理由必须满足三个要素 | 单元内小节 |
-| 8373–8411 | 18.7 步骤六:规则42——每次排除都必须完成反向义务 | 单元内小节 |
-| 8412–8447 | 18.8 步骤七:R69-U 与 §三十二·十一——邻域候选无条件红队 | 单元内小节 |
-| 8448–8469 | 18.9 步骤八:CK-O——对偶端排除保护 | 单元内小节 |
-| 8470–8484 | 18.10 步骤九:规则44——检查是否触发回环 | 单元内小节 |
-| 8485–8528 | 18.11 最终交付:16 型穷举表与审计附件 | 单元内小节 |
-| 8529–8554 | 18.12 与现有规则发生张力的地方(A1–A8 保留,不静默修复) | 单元内小节 |
-| 8555–8603 | 18.13 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 8604–8612 | 18.14 本切片执行结束条件 | 单元内小节 |
-| 8613–8620 | 18.15 出口与指针 | 单元内小节 |
-| 8621–8622 | 19. Layer 6 信道审计/镜面协议/语气协议/一致性自检 | 执行单元 19 |
-| 8623–8644 | 19.0 本单元契约与执行门 | 单元内小节 |
-| 8645–8679 | 19.1 Layer 6 总执行门 | 单元内小节 |
-| 8680–8763 | 19.2 6a:信道认识论与证据规则 6 | 单元内小节 |
-| 8764–8817 | 19.3 6b:冲突对镜面事故协议 | 单元内小节 |
-| 8818–8834 | 19.4 6b 补充:规则 19 的非冲突邻近关系披露 | 单元内小节 |
-| 8835–8871 | 19.5 6c:用户交付文档语气协议 | 单元内小节 |
-| 8872–8929 | 19.6 6d:候选一致性自检器 | 单元内小节 |
-| 8930–8957 | 19.7 Layer 6 最终交付与检查 | 单元内小节 |
-| 8958–8975 | 19.8 本片需要保留的来源张力与潜在问题(A1–A8) | 单元内小节 |
-| 8976–9011 | 19.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 9012–9020 | 19.10 本切片执行结束条件 | 单元内小节 |
-| 9021–9028 | 19.11 出口与指针 | 单元内小节 |
-| 9029–9030 | 20. 输出 报告模板与置信度标尺 | 执行单元 20 |
-| 9031–9052 | 20.0 本单元契约与执行门 | 单元内小节 |
-| 9053–9086 | 20.1 执行闸门:报告生成前必须满足的条件 | 单元内小节 |
-| 9087–9115 | 20.2 报告第 0 步:预先声明判决规则 | 单元内小节 |
-| 9116–9201 | 20.3 正式报告结构:R1–R11 | 单元内小节 |
-| 9202–9238 | 20.4 v5 必载增补:R12–R30 | 单元内小节 |
-| 9239–9303 | 20.5 §十一:置信度标尺必须怎样执行 | 单元内小节 |
-| 9304–9321 | 20.6 版本冲突登记与缺口(C20 系列；逐条落片口径：已定案者标"（v7.1 已定案）"，未定案者标"（跨片核对项·非阻断）") | 单元内小节 |
-| 9322–9338 | 20.7 尾部并入条款(归属输出阶段,按 F 表/G 节,9 项) | 单元内小节 |
-| 9339–9363 | 20.8 输出闸门自检(终局输出前逐项核验) | 单元内小节 |
-| 9364–9403 | 20.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 9404–9412 | 20.10 本切片执行结束条件 | 单元内小节 |
-| 9413–9420 | 20.11 出口与指针 | 单元内小节 |
-| 9421–9427 | 21. 探针、理论附录与校准档案（工具区·非执行单元） | 执行单元 21 |
-| 9428–9440 | 21.0 本单元执行门 | 单元内小节 |
-| 9441–9494 | 21.1 总执行门:哪些时候必须调用本切片 | 单元内小节 |
-| 9495–9538 | 21.2 §12.0:预注册行为预测回测 | 单元内小节 |
-| 9539–9562 | 21.3 §12.1:通用探针——区分未决位置 | 单元内小节 |
-| 9563–9596 | 21.4 §12.2:冲突对探针——X 与其冲突型 X′ | 单元内小节 |
-| 9597–9623 | 21.5 §12.3:T 模型行为探针 | 单元内小节 |
-| 9624–9658 | 21.6 附录A:维度理论参考(Bukalov,旧"Layer 3 维度向量法") | 单元内小节 |
-| 9659–9702 | 21.7 附录B:电荷理论参考(旧"Layer 4 电荷签名") | 单元内小节 |
-| 9703–9731 | 21.8 附录C:Reinin 二分法理论参考(旧"Layer 6 Reinin 二分法") | 单元内小节 |
-| 9732–9829 | 21.9 §十三:匿名化校准档案 | 单元内小节 |
-| 9830–9850 | 21.10 §十四:判型记忆处置 | 单元内小节 |
-| 9851–9869 | 21.11 与主流程各层的承接(执行调用点,非重复定义) | 单元内小节 |
-| 9870–9885 | 21.12 收尾:使用提醒与 v4.1 核心提醒(原片整块,GPT 丢失已回补) | 单元内小节 |
-| 9886–9932 | 21.13 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
-| 9933–9939 | 21.14 本切片执行结束条件 | 单元内小节 |
-| 9940–9948 | 21.15 本区出口（引用回主链） | 单元内小节 |
-| 9949–9952 | 三十九、v7.1 增补：单元契约、指针链与读段形态（写死） | 全局增补 |
-| 9953–9963 | 三十九·一 单元契约与指针链（写死） | 单元内小节 |
-| 9964–9973 | 三十九·二 外部阶段 MD（写死） | 单元内小节 |
-| 9974–9982 | 三十九·三 读段形态二分（消解 R0.2-d 与 §三十一·〇 的表面冲突） | 单元内小节 |
-| 9983–9992 | 三十九·四 五件套（写死顺序与最小字段） | 单元内小节 |
-| 9993–10000 | 三十九·五 单元级机械校验（把"读过了"变成可核对产物） | 单元内小节 |
-| 10001–10027 | 三十九·六 补丁阈值对照表 T-1（口径归集，不新增阈值） | 单元内小节 |
-| 10028–10045 | 三十九·七 回合协议（用户只回字母 → 下一步固定六动作；写死） | 单元内小节 |
-| 10046–10053 | 三十九·十五 执行顺序修正：R0.10 的时点（写死） | 单元内小节 |
-| 10054–10064 | 三十九·十四 行段划分原则（三层；写死） | 单元内小节 |
-| 10065–10072 | 三十九·十三 步骤内联指令（命令必须出现在用到它的那一段；写死） | 单元内小节 |
-| 10073–10082 | 三十九·十二 必读路径解析规则（跨命名空间；写死） | 单元内小节 |
-| 10083–10091 | 三十九·十一 通用性与命令可移植性（开源后适用；写死） | 单元内小节 |
-| 10092–10135 | 三十九·十 会话切换标准（交接单 + 新会话启动配方；写死） | 单元内小节 |
-| 10136–10144 | 三十九·九 演练模式（无真实材料时；写死） | 单元内小节 |
-| 10145–10173 | 三十九·八 已折叠段引用映射表（读到 `§N·M` 先查此表） | 单元内小节 |
-| 10174–10177 | 十五、v5.14 增补（2026-10-13）——候选缺席者审计与单源收敛防护 | 单元内小节 |
-| 10178–10181 | 十六、v5.16 增补（2026-10-14）——单执行者循环架构与穷举排除治理 | 单元内小节 |
-| 10182–10185 | 十七、v5.17 增补（2026-10-17）——执行写死（启动强制全读 · 预检后置 · 登记即执行物证化 · 状态闸门 · 表达 | 单元内小节 |
-| 10186–10189 | 十八、v5.18 增补（2026-10-17）——机制层落盘（全读零豁免 · 电荷反转双读 · 回环结构修正 · 触发点审计） | 单元内小节 |
-| 10190–10193 | 十九、v5.19 增补（2026-10-17）——状态语料三支柱（SDR 双读 · 判型者状态审计 · 特质窗口） | 单元内小节 |
-| 10194–10241 | 二十、迭代准则（skill 维护规范·元规则） | 单元内小节 |
-| 10242–10245 | 二十一、v5.20 增补（2026-10-17）——流程完整性不可豁免（R0.10 由流程门控改为输出档位门） | 单元内小节 |
-| 10246–10249 | 二十三、v5.22 增补（2026-10-25）——P0 止血三机制（话语通道系数化 · 判型史双层闸门 · 预检计数机械化） | 单元内小节 |
-| 10250–10253 | 二十四、v5.23 增补（2026-10-25）——P1 精度批（矩阵双源校验 · 行为簇归属解析前置 · 证据权重比再校准模板） | 单元内小节 |
-| 10254–10257 | 二十五、v5.24 增补（2026-10-25）——防锚定硬闸门批（反假设重读强制 · 红队无条件化 · 弱位 PoLR 归属反查） | 单元内小节 |
-| 10258–10261 | 二十六、v5.25 增补（2026-10-25）——先验注入与工具化批（配置先验参数化 · 学派歧义双标 · 位置语法差分 · 预算 | 单元内小节 |
-| 10262–10265 | 二十五、v5.24 增补（2026-10-26）——P2 体系批（预算重配 · 对抗样本全栏义务 · 规则11 表述修订 · 终局执 | 单元内小节 |
-| 10266–10269 | 二十七、v5.26 增补（2026-10-26）——并行版本冲突消歧与桥接批（编号空间治理 · 待办对齐 · 探针优先协议） | 单元内小节 |
-| 10270–10273 | 二十八、v5.27 增补（2026-10-26）——教科书签名批（组合识别 · 多弱位反查 · 披露画像完整性核对） | 单元内小节 |
-| 10274–10277 | 二十九、v5.28 增补（2026-10-27）——五源候选集＋当步重读流程文档段（结构性防漏批） | 单元内小节 |
-| 10278–10328 | 三十、v5.28.1 增补（2026-11-05）——判型记忆隔离清洗批（流程文档自身污染修复） | 单元内小节 |
-| 10329–10406 | 三十一、当步重读行号速查表（R0.2-g 执行工具·v6.0 新增） | 单元内小节 |
-| 10407–10691 | 三十二、v6.0 执行纪律批（违章治理：入口闸门·语言纪律·聚合核算·回环自动化·红队全覆盖·输出定时点） | 单元内小节 |
-| 10692–10695 | 三十三、v6.1 增补（2026-11-06）——认知缺陷治理批（起点锚定·审美先验·叙事级反调·有效证据红牌·心理动力归因器·文件 | 单元内小节 |
-| 10696–11040 | 三十四、全文档段覆盖归属总表（gen-structure.sh 生成） | 单元内小节 |
-| 11041–11164 | 三十五、v6.2 增补（2026-11-07）——执行期版本漂移治理批（版本钉扎·当步版本校验·规则责任分级·物证锚定收口） | 单元内小节 |
-| 11165–11169 | 三十六、v6.3 增补（2026-11-08）——外部审计治理批（聚合公式统一裁定·置信度语言降级·证伪承诺表补强·信道新增信息量· | 单元内小节 |
-| 11170–11213 | 附录三:回环机制速查(PEW 路径表·规则44 执行产物) | 附录 |
-| 11214–11264 | 附录一:执行纪律速查卡(30 条·按阶段索引) | 附录 |
+| 489–490 | 01. §零·〇 执行铁律：全量召回 × 分步执行 × 检查点 | 执行单元 01 |
+| 491–510 | 01.0 本单元契约与执行门 | 单元内小节 |
+| 511–526 | 01.1 总执行协议 | 单元内小节 |
+| 527–585 | 01.2 启动阶段:先完成读取,再接触分析 | 单元内小节 |
+| 586–663 | 01.3 进入分析后的统一执行机制 | 单元内小节 |
+| 664–674 | 01.4 检查点体系、输出闸门与高危关系预登记（14 号稿 v2 续） | 单元内小节 |
+| 675–750 | 01.5 R0.3 每个单元的强制检查点 | 单元内小节 |
+| 751–763 | 01.6 执行状态与结论输出闸门 | 单元内小节 |
+| 764–808 | 01.7 高危关系预登记与候选构建 | 单元内小节 |
+| 809–817 | 01.8 必读速查、杀手题与材料预检：R0.6–R0.11（14 号稿 v2 续·终段） | 单元内小节 |
+| 818–850 | 01.9 R0.6 层必读文件速查总表(v5.3 新增,全流程必读文件集中清单) | 单元内小节 |
+| 851–874 | 01.10 R0.7 预注册杀手题(拆锚,先于材料分析) | 单元内小节 |
+| 875–894 | 01.11 R0.8 结构不可能性全解枚举(拆单侧裁定) | 单元内小节 |
+| 895–960 | 01.12 R0.10 材料可判型度预检(输出档位门) | 单元内小节 |
+| 961–978 | 01.13 R0.10b:信息缺口映射与定向补料 | 单元内小节 |
+| 979–995 | 01.14 R0.11 时序稳定性检查 | 单元内小节 |
+| 996–1019 | 01.15 本切片的执行结束条件 | 单元内小节 |
+| 1020–1035 | 01.16 与 GPT 01-第二版稿的差异处置登记(按"不减反增"口径) | 单元内小节 |
+| 1036–1042 | 01.17 本单元合并说明（历史记录） | 单元内小节 |
+| 1043–1051 | 01.18 出口与指针 | 单元内小节 |
+| 1052–1053 | 02. §零 启动防护（先于一切分析） | 执行单元 02 |
+| 1054–1075 | 02.0 本单元契约与执行门 | 单元内小节 |
+| 1076–1148 | 02.1 启动第一步（CP0.2）：先声明记忆隔离状态,再检查并隔离历史产物 | 单元内小节 |
+| 1149–1175 | 02.2 启动第二步（CP0.1）：检查示例与案例是否会污染当前答卷 | 单元内小节 |
+| 1176–1219 | 02.3 登记答卷人的既往判型史与标签信息 | 单元内小节 |
+| 1220–1247 | 02.4 登记本次判型的证据通道 | 单元内小节 |
+| 1248–1264 | 02.5 检查新旧规则的衔接,禁止自行挑选有利条款 | 单元内小节 |
+| 1265–1287 | 02.6 启动完成门:未通过,不进入实质性判型 | 单元内小节 |
+| 1288–1302 | 02.7 本节点执行结束条件 | 单元内小节 |
+| 1303–1346 | 02.8 补充:启动防护执行化细化与差异登记(按"不减反增"口径) | 单元内小节 |
+| 1347–1354 | 02.9 出口与指针 | 单元内小节 |
+| 1355–1356 | 03. §零·一 解散对照表（规则路由） | 执行单元 03 |
+| 1357–1378 | 03.0 本单元契约与执行门 | 单元内小节 |
+| 1379–1487 | 03.1 规则调用总表 | 单元内小节 |
+| 1488–1511 | 03.2 如何在实际判型中使用本表 | 单元内小节 |
+| 1512–1525 | 03.3 本切片执行结束条件 | 单元内小节 |
+| 1526–1555 | 03.4 补充:执行协议细化与全局核验(按"不减反增"口径) | 单元内小节 |
+| 1556–1563 | 03.5 出口与指针 | 单元内小节 |
+| 1564–1565 | 04. §一 证据规则（规则 1–34 全文） | 执行单元 04 |
+| 1566–1597 | 04.0 本单元契约与执行门 | 单元内小节 |
+| 1598–1691 | 04.1 规则 1–10:证据提取、竞争解释与置信度纪律 | 单元内小节 |
+| 1692–1787 | 04.2 规则 11–20:话语与行为、维度判读、候选审计及回溯协议 | 单元内小节 |
+| 1788–1845 | 04.3 规则 21–25：过程可复算、合读裁决、亚型验证、裁量声明与对抗样本 | 单元内小节 |
+| 1846–1936 | 04.4 规则 26–34：弱位降权、跨学派校准、言语块与双清单、行为锚定、对偶偏移、多信道与多采样 | 单元内小节 |
+| 1937–1955 | 04.5 新增文件交叉引用表 | 单元内小节 |
+| 1956–1985 | 04.6 本切片重构后的执行索引 | 单元内小节 |
+| 1986–2010 | 04.7 审查结论与全局整合核验项 | 单元内小节 |
+| 2011–2026 | 04.8 与原文逐字差异核对登记(按用户"不减反增"口径) | 单元内小节 |
+| 2027–2040 | 04.9 本切片执行结束条件 | 单元内小节 |
+| 2041–2048 | 04.10 出口与指针 | 单元内小节 |
+| 2049–2050 | 05. §二 流水线总览与 Phase A 逐题全量分析 | 执行单元 05 |
+| 2051–2070 | 05.0 本单元契约与执行门 | 单元内小节 |
+| 2071–2131 | 05.1 流水线总览:先并行分析,再聚合筛选 | 单元内小节 |
+| 2132–2261 | 05.2 Phase A:逐题全量分析 | 单元内小节 |
+| 2262–2290 | 05.3 Phase B:全卷级分析 | 单元内小节 |
+| 2291–2380 | 05.4 Phase C:聚合与候选筛选 | 单元内小节 |
+| 2381–2425 | 05.5 Phase D:候选深度比对 | 单元内小节 |
+| 2426–2475 | 05.6 终局输出与置信度限制 | 单元内小节 |
+| 2476–2504 | 05.7 重构后外挂规则核验表 | 单元内小节 |
+| 2505–2517 | 05.8 本切片执行结束条件 | 单元内小节 |
+| 2518–2526 | 05.9 出口与指针 | 单元内小节 |
+| 2527–2528 | 06. Layer 1 逐题信号全提取 | 执行单元 06 |
+| 2529–2550 | 06.0 本单元契约与执行门 | 单元内小节 |
+| 2551–2611 | 06.1 执行前置门:每个分析单元都必须通过 | 单元内小节 |
+| 2612–2637 | 06.2 必读文件:先读取,再开始判读 | 单元内小节 |
+| 2638–2745 | 06.3 第一遍:行为事件提取先行(v5.12) | 单元内小节 |
+| 2746–2837 | 06.4 第二遍:话语信号提取与七栏模板 | 单元内小节 |
+| 2838–2870 | 06.5 话题域速判:识别回答实际处理的信息 | 单元内小节 |
+| 2871–2963 | 06.6 形态学信号清单:重点观察“怎么答” | 单元内小节 |
+| 2964–3023 | 06.7 第八类信号源:言语气质(Pragmatic Tone,v5.12) | 单元内小节 |
+| 3024–3055 | 06.8 形态信号反例警示:禁止“强 X 弱 Y＝某位置”的捷径 | 单元内小节 |
+| 3056–3078 | 06.9 输入端／输出端自信度拆分:区分薄弱与观察／角色 | 单元内小节 |
+| 3079–3115 | 06.10 自贬式强形态的固定处置程序(v5.7;v5.8 补充) | 单元内小节 |
+| 3116–3187 | 06.11 本层输出与出口检查 | 单元内小节 |
+| 3188–3209 | 06.12 尾部条款并入登记与差异处置(按“不减反增”口径) | 单元内小节 |
+| 3210–3236 | 06.13 本切片执行结束条件 | 单元内小节 |
+| 3237–3244 | 06.14 出口与指针 | 单元内小节 |
+| 3245–3246 | 07. Layer 1.1 功能识别、域错位与 IND-DS | 执行单元 07 |
+| 3247–3266 | 07.0 本单元契约与执行门 | 单元内小节 |
+| 3267–3351 | 07.1 执行门与必读文件 | 单元内小节 |
+| 3352–3465 | 07.2 执行规程:逐题识别可能表征的功能 | 单元内小节 |
+| 3466–3495 | 07.3 域错位检查:规则 14 的强制回挂 | 单元内小节 |
+| 3496–3541 | 07.4 IND-DS:跨学派歧义词双标检查(v5.25 §二十六·二,尾部并入·强制) | 单元内小节 |
+| 3542–3572 | 07.5 反向证据与路线独立性 | 单元内小节 |
+| 3573–3679 | 07.6 标准输出模板 | 单元内小节 |
+| 3680–3708 | 07.7 过段检查点与放行条件 | 单元内小节 |
+| 3709–3724 | 07.8 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 3725–3756 | 07.9 本切片执行结束条件 | 单元内小节 |
+| 3757–3777 | 07.10 出口与指针 | 单元内小节 |
+| 3778–3779 | 08. Layer 1.2 逐题位置假设矩阵 | 执行单元 08 |
+| 3780–3799 | 08.0 本单元契约与执行门 | 单元内小节 |
+| 3800–3827 | 08.1 定位与诞生背景 | 单元内小节 |
+| 3828–3850 | 08.2 执行门:本单元必须独立完成 | 单元内小节 |
+| 3851–3882 | 08.3 必读文件与执行前准备 | 单元内小节 |
+| 3883–3921 | 08.4 执行规程一:先拆域,禁止跨域调和 | 单元内小节 |
+| 3922–3971 | 08.5 执行规程二:先于候选,枚举每个域的全部八个位置 | 单元内小节 |
+| 3972–4012 | 08.6 执行规程三:逐假设置信度与区分力校准 | 单元内小节 |
+| 4013–4044 | 08.7 逐题区分判词:禁止黑箱求和 | 单元内小节 |
+| 4045–4085 | 08.8 规则 15a/15a-2:强位与弱位双边对称审计 | 单元内小节 |
+| 4086–4145 | 08.9 R1.2-V:弱位读法的语域校验(出口强制检查) | 单元内小节 |
+| 4146–4186 | 08.10 补丁审计、反证与候选对称性 | 单元内小节 |
+| 4187–4202 | 08.11 篇幅形态:独立登记,不得直接定型 | 单元内小节 |
+| 4203–4254 | 08.12 最终聚合模板 | 单元内小节 |
+| 4255–4288 | 08.13 出口审计:进入 Layer 3 前逐项核对 | 单元内小节 |
+| 4289–4308 | 08.14 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 4309–4317 | 08.15 本切片执行结束条件 | 单元内小节 |
+| 4318–4325 | 08.16 出口与指针 | 单元内小节 |
+| 4326–4327 | 09. Layer 1.3 维度路线 | 执行单元 09 |
+| 4328–4347 | 09.0 本单元契约与执行门 | 单元内小节 |
+| 4348–4386 | 09.1 执行门:先重读,再分析,最后核验 | 单元内小节 |
+| 4387–4402 | 09.2 四维度定义与识别标记 | 单元内小节 |
+| 4403–4461 | 09.3 逐题 × 逐功能的独立评估流程 | 单元内小节 |
+| 4462–4554 | 09.4 外挂机制:触发时必须落到本层记录 | 单元内小节 |
+| 4555–4585 | 09.5 维度 profile 的示范 | 单元内小节 |
+| 4586–4609 | 09.6 Eglit 不变量速查:保留特征组合,不反推位置 | 单元内小节 |
+| 4610–4637 | 09.7 位置—维度交叉核验:移至 Phase C 执行 | 单元内小节 |
+| 4638–4724 | 09.8 本层最终输出模板 | 单元内小节 |
+| 4725–4749 | 09.9 检查点:把总则要求重新挂回 Layer 1.3 | 单元内小节 |
+| 4750–4786 | 09.10 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 4787–4795 | 09.11 本切片执行结束条件 | 单元内小节 |
+| 4796–4803 | 09.12 出口与指针 | 单元内小节 |
+| 4804–4805 | 10. Layer 1.4 电荷路线与反转双读 | 执行单元 10 |
+| 4806–4829 | 10.0 本单元契约与执行门 | 单元内小节 |
+| 4830–4863 | 10.1 执行门:本层开始前必须完成什么 | 单元内小节 |
+| 4864–4886 | 10.2 八个功能的正负电荷签名 | 单元内小节 |
+| 4887–4942 | 10.3 核心执行规程:每题 × 每功能 × 双方向 | 单元内小节 |
+| 4943–5004 | 10.4 CP-L1.4/M2:负性语境下的电荷反转双读 | 单元内小节 |
+| 5005–5037 | 10.5 两个原文示例的保留与校正 | 单元内小节 |
+| 5038–5056 | 10.6 CP-L1.4:电荷与语域分离 | 单元内小节 |
+| 5057–5114 | 10.7 全卷电荷路线内汇总后的档位声明 | 单元内小节 |
+| 5115–5144 | 10.8 与后续规则的衔接及冲突处理 | 单元内小节 |
+| 5145–5238 | 10.9 本层最终输出模板 | 单元内小节 |
+| 5239–5268 | 10.10 检查点:把总则重新挂回具体步骤 | 单元内小节 |
+| 5269–5306 | 10.11 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 5307–5315 | 10.12 本切片执行结束条件 | 单元内小节 |
+| 5316–5323 | 10.13 出口与指针 | 单元内小节 |
+| 5324–5325 | 11. Layer 1.5 冲突/邻近关系预检（记录阶段） | 执行单元 11 |
+| 5326–5351 | 11.0 本单元契约与执行门 | 单元内小节 |
+| 5352–5399 | 11.1 执行门:先登记事实,不得提前判型 | 单元内小节 |
+| 5400–5442 | 11.2 标签登记表:必须保存哪些字段 | 单元内小节 |
+| 5443–5482 | 11.3 外挂规则一:规则6——信道审计与专家反证分级 | 单元内小节 |
+| 5483–5507 | 11.4 外挂规则二:规则7——冲突镜面预检只登记触发状态 | 单元内小节 |
+| 5508–5528 | 11.5 外挂规则三:规则18 与规则19——为标签回溯保留入口 | 单元内小节 |
+| 5529–5552 | 11.6 外挂规则四:R0.5/R0.5N——标签预登记与候选关系检查的版本衔接 | 单元内小节 |
+| 5553–5613 | 11.7 最终输出模板 | 单元内小节 |
+| 5614–5632 | 11.8 本层检查点与放行标准 | 单元内小节 |
+| 5633–5661 | 11.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 5662–5671 | 11.10 本切片执行结束条件 | 单元内小节 |
+| 5672–5679 | 11.11 出口与指针 | 单元内小节 |
+| 5680–5681 | 12. Layer 1.6 题目间关联分析 | 执行单元 12 |
+| 5682–5703 | 12.0 本单元契约与执行门 | 单元内小节 |
+| 5704–5731 | 12.1 执行门:本层做什么、不做什么 | 单元内小节 |
+| 5732–5768 | 12.2 第一步:逐题表征提取 | 单元内小节 |
+| 5769–5879 | 12.3 第二步:四类关联分析 | 单元内小节 |
+| 5880–5931 | 12.4 第三步:同域合读——本层最重要的裁决环节 | 单元内小节 |
+| 5932–5966 | 12.5 尾部条款并入:教科书签名组合识别与言语位共振清单 | 单元内小节 |
+| 5967–5988 | 12.6 与后续规则的衔接:哪些现在做,哪些只能登记 | 单元内小节 |
+| 5989–6029 | 12.7 原始示例的保留与使用边界 | 单元内小节 |
+| 6030–6063 | 12.8 本层最终交付模板(交付核对表) | 单元内小节 |
+| 6064–6097 | 12.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 6098–6107 | 12.10 本切片执行结束条件 | 单元内小节 |
+| 6108–6115 | 12.11 出口与指针 | 单元内小节 |
+| 6116–6117 | 13. Phase B 与 Layer 2 全卷级分析与功能—位置形态学 | 执行单元 13 |
+| 6118–6139 | 13.0 本单元契约与执行门 | 单元内小节 |
+| 6140–6168 | 13.1 Phase B 总执行门 | 单元内小节 |
+| 6169–6191 | 13.2 Layer 2 必读文件与执行前提 | 单元内小节 |
+| 6192–6228 | 13.3 八位置形态速查与位置 7 双口径 | 单元内小节 |
+| 6229–6317 | 13.4 核心操作:先判形态,再判语义 | 单元内小节 |
+| 6318–6389 | 13.5 外挂规则:防止全卷形态被话语密度绑架 | 单元内小节 |
+| 6390–6406 | 13.6 认知风格与推理形态:不得自行补造判据 | 单元内小节 |
+| 6407–6432 | 13.7 Layer 2 的最终交付 | 单元内小节 |
+| 6433–6456 | 13.8 本层执行审计与待核验事项 | 单元内小节 |
+| 6457–6475 | 13.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 6476–6486 | 13.10 本切片执行结束条件 | 单元内小节 |
+| 6487–6494 | 13.11 出口与指针 | 单元内小节 |
+| 6495–6496 | 14. Layer 2.1 二分法全量分析与 P/R 判据 | 执行单元 14 |
+| 6497–6520 | 14.0 本单元契约与执行门 | 单元内小节 |
+| 6521–6551 | 14.1 执行门与必读文件 | 单元内小节 |
+| 6552–6602 | 14.2 执行规程:15 组 × 两极分别评分 | 单元内小节 |
+| 6603–6622 | 14.3 原文评分格式:保留两极并列 | 单元内小节 |
+| 6623–6646 | 14.4 与旧 Layer 6 的区别:禁止把全量分析变成候选验证 | 单元内小节 |
+| 6647–6665 | 14.5 高价值判据:只能作为文本指纹,不能替代逐项评分 | 单元内小节 |
+| 6666–6691 | 14.6 冲突对共享的 7 项二分法:区分度为零 | 单元内小节 |
+| 6692–6710 | 14.7 P/R 判据:必须回到必读文件 | 单元内小节 |
+| 6711–6754 | 14.8 输出模板:每组均须可复算 | 单元内小节 |
+| 6755–6788 | 14.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 6789–6797 | 14.10 本切片执行结束条件 | 单元内小节 |
+| 6798–6805 | 14.11 出口与指针 | 单元内小节 |
+| 6806–6807 | 15. Phase C 与 Layer 3 置信度聚合与 16 型综合评分 | 执行单元 15 |
+| 6808–6829 | 15.0 本单元契约与执行门 | 单元内小节 |
+| 6830–6863 | 15.1 Phase C 总执行门:只有全部路线完成后才能聚合 | 单元内小节 |
+| 6864–6892 | 15.2 第一步:冻结原始输入,建立 16 型映射底表 | 单元内小节 |
+| 6893–6937 | 15.3 第二步:执行原始聚合公式 | 单元内小节 |
+| 6938–6990 | 15.4 第三步:建立证据污染横账——聚合不能只看原始置信度 | 单元内小节 |
+| 6991–7033 | 15.5 第四步:行为—话语双清单聚合——不得混合求和 | 单元内小节 |
+| 7034–7062 | 15.6 第五步:位置路线与维度路线交叉验证 | 单元内小节 |
+| 7063–7111 | 15.7 第六步:16 型排序与候选筛选 | 单元内小节 |
+| 7112–7133 | 15.8 筛选完成后,哪些义务仍然不能省略? | 单元内小节 |
+| 7134–7161 | 15.9 Layer 3 最终交付清单 | 单元内小节 |
+| 7162–7182 | 15.10 源文件一致性审计:本片必须显式登记的风险 | 单元内小节 |
+| 7183–7227 | 15.11 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 7228–7236 | 15.12 本切片执行结束条件 | 单元内小节 |
+| 7237–7244 | 15.13 出口与指针 | 单元内小节 |
+| 7245–7246 | 16. Layer 3.5 候选筛选后的对称核验与对偶端点审计 | 执行单元 16 |
+| 7247–7270 | 16.0 本单元契约与执行门 | 单元内小节 |
+| 7271–7325 | 16.1 本层定位与强制执行门 | 单元内小节 |
+| 7326–7358 | 16.2 阶段边界:候选集与高危预检不能混为一谈 | 单元内小节 |
+| 7359–7383 | 16.3 步骤 1:模型 A 八位置表登记与核验 | 单元内小节 |
+| 7384–7411 | 16.4 步骤 2:候选正式筛选与边界扩展 | 单元内小节 |
+| 7412–7428 | 16.5 步骤 2.5:唯一位置信号反向枚举 | 单元内小节 |
+| 7429–7441 | 16.6 步骤 3:候选一致性自检与对称构建 | 单元内小节 |
+| 7442–7473 | 16.7 步骤 3.5:对偶端点预注册与规则 31 检验 | 单元内小节 |
+| 7474–7556 | 16.8 步骤 4:七类高危关系全查与 R0.12 缺席者审计 | 单元内小节 |
+| 7557–7569 | 16.9 步骤 5:密集话语位点与行为主导位的双通道核验 | 单元内小节 |
+| 7570–7586 | 16.10 步骤 6:披露标签与候选关系核验 | 单元内小节 |
+| 7587–7614 | 16.11 进入 Phase D 的放行条件 | 单元内小节 |
+| 7615–7634 | 16.12 来源冲突与跨片核对项（非阻断）(A1–A12 保留,不擅自改写) | 单元内小节 |
+| 7635–7643 | 16.13 本层关键结论 | 单元内小节 |
+| 7644–7692 | 16.14 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 7693–7701 | 16.15 本切片执行结束条件 | 单元内小节 |
+| 7702–7709 | 16.16 出口与指针 | 单元内小节 |
+| 7710–7711 | 17. Phase D 前置与 Layer 7 亚型挂载与类型描述比对 | 执行单元 17 |
+| 7712–7733 | 17.0 本单元契约与执行门 | 单元内小节 |
+| 7734–7760 | 17.1 本层的执行边界与必过闸门 | 单元内小节 |
+| 7761–7809 | 17.2 Phase D 前置:先挂载四种 DCNH 亚型假设 | 单元内小节 |
+| 7810–7841 | 17.3 Layer 7 必读材料与固定比对顺序 | 单元内小节 |
+| 7842–7876 | 17.4 候选不少于 3 个时:强制双盲匿名逐位比对 | 单元内小节 |
+| 7877–7903 | 17.5 7-2:每个候选的最低逐字比对义务 | 单元内小节 |
+| 7904–7934 | 17.6 7-3:对称贴附义务与最少补丁裁决 | 单元内小节 |
+| 7935–7958 | 17.7 §三十二·十二:位置语法差分表强制挂接 | 单元内小节 |
+| 7959–7986 | 17.8 DCNH 逐位四步:固定输出物 | 单元内小节 |
+| 7987–8016 | 17.9 矛盾处理、候选对称性与排序纪律 | 单元内小节 |
+| 8017–8043 | 17.10 Layer 7 最终交付清单 | 单元内小节 |
+| 8044–8069 | 17.11 来源冲突与跨片核对项（非阻断）(A1–A8 保留,不擅自改写) | 单元内小节 |
+| 8070–8117 | 17.12 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 8118–8126 | 17.13 本切片执行结束条件 | 单元内小节 |
+| 8127–8134 | 17.14 出口与指针 | 单元内小节 |
+| 8135–8136 | 18. Layer 5 16 型穷举排除、反向义务与红队邻域 | 执行单元 18 |
+| 8137–8160 | 18.0 本单元契约与执行门 | 单元内小节 |
+| 8161–8214 | 18.1 本层定位、执行门与必读文件 | 单元内小节 |
+| 8215–8243 | 18.2 步骤一:冻结 16 型全集与当前候选状态 | 单元内小节 |
+| 8244–8271 | 18.3 步骤二:逐型寻找实质矛盾,而不是填写印象 | 单元内小节 |
+| 8272–8309 | 18.4 步骤三:逐条执行否决合法性检查 | 单元内小节 |
+| 8310–8339 | 18.5 步骤四:非言语主导候选保护——规则40 与 CK-N | 单元内小节 |
+| 8340–8374 | 18.6 步骤五:规则37——排除理由必须满足三个要素 | 单元内小节 |
+| 8375–8413 | 18.7 步骤六:规则42——每次排除都必须完成反向义务 | 单元内小节 |
+| 8414–8449 | 18.8 步骤七:R69-U 与 §三十二·十一——邻域候选无条件红队 | 单元内小节 |
+| 8450–8471 | 18.9 步骤八:CK-O——对偶端排除保护 | 单元内小节 |
+| 8472–8486 | 18.10 步骤九:规则44——检查是否触发回环 | 单元内小节 |
+| 8487–8530 | 18.11 最终交付:16 型穷举表与审计附件 | 单元内小节 |
+| 8531–8556 | 18.12 与现有规则发生张力的地方(A1–A8 保留,不静默修复) | 单元内小节 |
+| 8557–8605 | 18.13 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 8606–8614 | 18.14 本切片执行结束条件 | 单元内小节 |
+| 8615–8622 | 18.15 出口与指针 | 单元内小节 |
+| 8623–8624 | 19. Layer 6 信道审计/镜面协议/语气协议/一致性自检 | 执行单元 19 |
+| 8625–8646 | 19.0 本单元契约与执行门 | 单元内小节 |
+| 8647–8681 | 19.1 Layer 6 总执行门 | 单元内小节 |
+| 8682–8765 | 19.2 6a:信道认识论与证据规则 6 | 单元内小节 |
+| 8766–8819 | 19.3 6b:冲突对镜面事故协议 | 单元内小节 |
+| 8820–8836 | 19.4 6b 补充:规则 19 的非冲突邻近关系披露 | 单元内小节 |
+| 8837–8873 | 19.5 6c:用户交付文档语气协议 | 单元内小节 |
+| 8874–8931 | 19.6 6d:候选一致性自检器 | 单元内小节 |
+| 8932–8959 | 19.7 Layer 6 最终交付与检查 | 单元内小节 |
+| 8960–8977 | 19.8 本片需要保留的来源张力与潜在问题(A1–A8) | 单元内小节 |
+| 8978–9013 | 19.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 9014–9022 | 19.10 本切片执行结束条件 | 单元内小节 |
+| 9023–9030 | 19.11 出口与指针 | 单元内小节 |
+| 9031–9032 | 20. 输出 报告模板与置信度标尺 | 执行单元 20 |
+| 9033–9054 | 20.0 本单元契约与执行门 | 单元内小节 |
+| 9055–9088 | 20.1 执行闸门:报告生成前必须满足的条件 | 单元内小节 |
+| 9089–9117 | 20.2 报告第 0 步:预先声明判决规则 | 单元内小节 |
+| 9118–9203 | 20.3 正式报告结构:R1–R11 | 单元内小节 |
+| 9204–9240 | 20.4 v5 必载增补:R12–R30 | 单元内小节 |
+| 9241–9305 | 20.5 §十一:置信度标尺必须怎样执行 | 单元内小节 |
+| 9306–9323 | 20.6 版本冲突登记与缺口(C20 系列；逐条落片口径：已定案者标"（v7.1 已定案）"，未定案者标"（跨片核对项·非阻断）") | 单元内小节 |
+| 9324–9340 | 20.7 尾部并入条款(归属输出阶段,按 F 表/G 节,9 项) | 单元内小节 |
+| 9341–9365 | 20.8 输出闸门自检(终局输出前逐项核验) | 单元内小节 |
+| 9366–9405 | 20.9 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 9406–9414 | 20.10 本切片执行结束条件 | 单元内小节 |
+| 9415–9422 | 20.11 出口与指针 | 单元内小节 |
+| 9423–9429 | 21. 探针、理论附录与校准档案（工具区·非执行单元） | 执行单元 21 |
+| 9430–9442 | 21.0 本单元执行门 | 单元内小节 |
+| 9443–9496 | 21.1 总执行门:哪些时候必须调用本切片 | 单元内小节 |
+| 9497–9540 | 21.2 §12.0:预注册行为预测回测 | 单元内小节 |
+| 9541–9564 | 21.3 §12.1:通用探针——区分未决位置 | 单元内小节 |
+| 9565–9598 | 21.4 §12.2:冲突对探针——X 与其冲突型 X′ | 单元内小节 |
+| 9599–9625 | 21.5 §12.3:T 模型行为探针 | 单元内小节 |
+| 9626–9660 | 21.6 附录A:维度理论参考(Bukalov,旧"Layer 3 维度向量法") | 单元内小节 |
+| 9661–9704 | 21.7 附录B:电荷理论参考(旧"Layer 4 电荷签名") | 单元内小节 |
+| 9705–9733 | 21.8 附录C:Reinin 二分法理论参考(旧"Layer 6 Reinin 二分法") | 单元内小节 |
+| 9734–9831 | 21.9 §十三:匿名化校准档案 | 单元内小节 |
+| 9832–9852 | 21.10 §十四:判型记忆处置 | 单元内小节 |
+| 9853–9871 | 21.11 与主流程各层的承接(执行调用点,非重复定义) | 单元内小节 |
+| 9872–9887 | 21.12 收尾:使用提醒与 v4.1 核心提醒(原片整块,GPT 丢失已回补) | 单元内小节 |
+| 9888–9934 | 21.13 差异登记与尾部并入说明(按"不减反增"口径) | 单元内小节 |
+| 9935–9941 | 21.14 本切片执行结束条件 | 单元内小节 |
+| 9942–9950 | 21.15 本区出口（引用回主链） | 单元内小节 |
+| 9951–9954 | 三十九、v7.1 增补：单元契约、指针链与读段形态（写死） | 全局增补 |
+| 9955–9965 | 三十九·一 单元契约与指针链（写死） | 单元内小节 |
+| 9966–9975 | 三十九·二 外部阶段 MD（写死） | 单元内小节 |
+| 9976–9984 | 三十九·三 读段形态二分（消解 R0.2-d 与 §三十一·〇 的表面冲突） | 单元内小节 |
+| 9985–9994 | 三十九·四 五件套（写死顺序与最小字段） | 单元内小节 |
+| 9995–10002 | 三十九·五 单元级机械校验（把"读过了"变成可核对产物） | 单元内小节 |
+| 10003–10029 | 三十九·六 补丁阈值对照表 T-1（口径归集，不新增阈值） | 单元内小节 |
+| 10030–10047 | 三十九·七 回合协议（用户只回字母 → 下一步固定六动作；写死） | 单元内小节 |
+| 10048–10055 | 三十九·十五 执行顺序修正：R0.10 的时点（写死） | 单元内小节 |
+| 10056–10066 | 三十九·十四 行段划分原则（三层；写死） | 单元内小节 |
+| 10067–10074 | 三十九·十三 步骤内联指令（命令必须出现在用到它的那一段；写死） | 单元内小节 |
+| 10075–10084 | 三十九·十二 必读路径解析规则（跨命名空间；写死） | 单元内小节 |
+| 10085–10093 | 三十九·十一 通用性与命令可移植性（开源后适用；写死） | 单元内小节 |
+| 10094–10137 | 三十九·十 会话切换标准（交接单 + 新会话启动配方；写死） | 单元内小节 |
+| 10138–10146 | 三十九·九 演练模式（无真实材料时；写死） | 单元内小节 |
+| 10147–10175 | 三十九·八 已折叠段引用映射表（读到 `§N·M` 先查此表） | 单元内小节 |
+| 10176–10179 | 十五、v5.14 增补（2026-10-13）——候选缺席者审计与单源收敛防护 | 单元内小节 |
+| 10180–10183 | 十六、v5.16 增补（2026-10-14）——单执行者循环架构与穷举排除治理 | 单元内小节 |
+| 10184–10187 | 十七、v5.17 增补（2026-10-17）——执行写死（启动强制全读 · 预检后置 · 登记即执行物证化 · 状态闸门 · 表达 | 单元内小节 |
+| 10188–10191 | 十八、v5.18 增补（2026-10-17）——机制层落盘（全读零豁免 · 电荷反转双读 · 回环结构修正 · 触发点审计） | 单元内小节 |
+| 10192–10195 | 十九、v5.19 增补（2026-10-17）——状态语料三支柱（SDR 双读 · 判型者状态审计 · 特质窗口） | 单元内小节 |
+| 10196–10243 | 二十、迭代准则（skill 维护规范·元规则） | 单元内小节 |
+| 10244–10247 | 二十一、v5.20 增补（2026-10-17）——流程完整性不可豁免（R0.10 由流程门控改为输出档位门） | 单元内小节 |
+| 10248–10251 | 二十三、v5.22 增补（2026-10-25）——P0 止血三机制（话语通道系数化 · 判型史双层闸门 · 预检计数机械化） | 单元内小节 |
+| 10252–10255 | 二十四、v5.23 增补（2026-10-25）——P1 精度批（矩阵双源校验 · 行为簇归属解析前置 · 证据权重比再校准模板） | 单元内小节 |
+| 10256–10259 | 二十五、v5.24 增补（2026-10-25）——防锚定硬闸门批（反假设重读强制 · 红队无条件化 · 弱位 PoLR 归属反查） | 单元内小节 |
+| 10260–10263 | 二十六、v5.25 增补（2026-10-25）——先验注入与工具化批（配置先验参数化 · 学派歧义双标 · 位置语法差分 · 预算 | 单元内小节 |
+| 10264–10267 | 二十五、v5.24 增补（2026-10-26）——P2 体系批（预算重配 · 对抗样本全栏义务 · 规则11 表述修订 · 终局执 | 单元内小节 |
+| 10268–10271 | 二十七、v5.26 增补（2026-10-26）——并行版本冲突消歧与桥接批（编号空间治理 · 待办对齐 · 探针优先协议） | 单元内小节 |
+| 10272–10275 | 二十八、v5.27 增补（2026-10-26）——教科书签名批（组合识别 · 多弱位反查 · 披露画像完整性核对） | 单元内小节 |
+| 10276–10279 | 二十九、v5.28 增补（2026-10-27）——五源候选集＋当步重读流程文档段（结构性防漏批） | 单元内小节 |
+| 10280–10330 | 三十、v5.28.1 增补（2026-11-05）——判型记忆隔离清洗批（流程文档自身污染修复） | 单元内小节 |
+| 10331–10408 | 三十一、当步重读行号速查表（R0.2-g 执行工具·v6.0 新增） | 单元内小节 |
+| 10409–10693 | 三十二、v6.0 执行纪律批（违章治理：入口闸门·语言纪律·聚合核算·回环自动化·红队全覆盖·输出定时点） | 单元内小节 |
+| 10694–10697 | 三十三、v6.1 增补（2026-11-06）——认知缺陷治理批（起点锚定·审美先验·叙事级反调·有效证据红牌·心理动力归因器·文件 | 单元内小节 |
+| 10698–11042 | 三十四、全文档段覆盖归属总表（gen-structure.sh 生成） | 单元内小节 |
+| 11043–11166 | 三十五、v6.2 增补（2026-11-07）——执行期版本漂移治理批（版本钉扎·当步版本校验·规则责任分级·物证锚定收口） | 单元内小节 |
+| 11167–11171 | 三十六、v6.3 增补（2026-11-08）——外部审计治理批（聚合公式统一裁定·置信度语言降级·证伪承诺表补强·信道新增信息量· | 单元内小节 |
+| 11172–11215 | 附录三:回环机制速查(PEW 路径表·规则44 执行产物) | 附录 |
+| 11216–11266 | 附录一:执行纪律速查卡(30 条·按阶段索引) | 附录 |
 
 
 ## 三十五、v6.2 增补（2026-11-07）——执行期版本漂移治理批（版本钉扎·当步版本校验·规则责任分级·物证锚定收口）
