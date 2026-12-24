@@ -77,7 +77,7 @@
  },
  "20": {
   "name": "输出 报告模板与置信度标尺",
-  "mustread": "references/21-type-markers｜references/22-reasoning-morphology（探针设计）"
+  "mustread": "references/21-type-markers.md｜references/22-reasoning-morphology.md（探针设计）"
  },
  "21": {
   "name": "探针·理论附录·校准档案（工具区）",
