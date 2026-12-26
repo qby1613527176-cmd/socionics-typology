@@ -86,7 +86,7 @@ for k,(u,s) in enumerate(units):
             l=re.sub(r'单元 \d\d/[^｜]*｜行段 L\d+'+D+r'L\d+｜命令 `sed -n \'\d+,\d+p\'',
                      "单元 %s/%s｜行段 L%d–L%d｜命令 `sed -n '%d,%dp'"%(nx,nname,ns,ne,ns,ne),l)
             if nx=='21':
-                l='- **⑤【下一步】必含四项（缺一即单元未完成）**：单元 21/工具区·探针与工具箱（非执行单元）｜不写行段命令（按需查阅）｜必读 按需查阅；本区无执行契约'
+                l='- **⑤【下一步】必含四项（缺一即单元未完成）**：**主执行链终点＝单元 20**；可选查阅工具区 21（21.0–21.6，按需；**非执行单元、不是第 21 个执行单元、无契约/五件套/unit-verify**）｜不写行段命令｜必读 按需查阅；本区无执行契约'
             elif '｜必读 ' in l and nx and nmr:
                 head=l.split('｜必读 ',1)[0]
                 l=head+'｜必读 '+nmr
@@ -116,7 +116,7 @@ try:
     for k,(h,l) in enumerate(heads):
         e=heads[k+1][0]-1 if k+1<len(heads) else len(L)
         mm=re.match(r'^# (\d\d)\. ',l)
-        z=('执行单元 %s'%mm.group(1)) if mm else ('全局增补' if l.startswith('# 三十九、') else ('附录' if l.startswith('# 附录') else '单元内小节'))
+        z=('工具区（非执行单元）' if mm.group(1)=='21' else '执行单元 %s'%mm.group(1)) if mm else ('全局增补' if l.startswith('# 三十九、') else ('附录' if l.startswith('# 附录') else '单元内小节'))
         rows.append('| %d–%d | %s | %s |'%(h,e,l[2:].strip()[:66].replace('|','/'),z))
     rows+=['','']
     L[a:b]=rows
