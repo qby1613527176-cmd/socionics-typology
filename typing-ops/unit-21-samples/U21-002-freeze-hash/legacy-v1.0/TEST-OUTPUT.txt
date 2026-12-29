@@ -1,0 +1,47 @@
+CANONICALIZATION TEST REPORT (U21-002 sample, Freeze-Hash v1.0)
+PASS packet validates (incl. R1)
+PASS Freeze-Hash matches current canonical payload | sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd
+PASS canonical.json == canonical_bytes(packet) | 5813 bytes
+PASS canonical.json has no BOM/trailing newline
+PASS canonical.sha256 == Freeze-Hash
+PASS display-only/key-order/derived metadata -> same hash
+PASS CRLF vs LF line endings -> same hash
+PASS stem change -> different hash
+PASS Need-level prediction change -> different hash
+PASS Candidate prediction change -> different hash
+PASS Outcome-Map change -> different hash
+PASS Response-Window change -> different hash
+PASS Need-ID change -> different hash
+PASS Q-Version change -> different hash
+PASS Evidence-Type change -> different hash
+PASS Non-blind change -> different hash
+PASS Stop-Rule change -> different hash
+PASS Trigger change -> different hash
+PASS R1-Snapshot change -> different hash
+PASS Allowed-Responses change -> different hash
+PASS Hard-Rejects note change -> different hash
+PASS Selected order change -> different hash
+PASS mutated packet with old Freeze-Hash rejected
+PASS unordered set arrays -> same hash
+PASS Trigger.Conditions reorder blocked (order 1..4 fixed)
+PASS NFC vs NFD not normalized -> different hash
+PASS rejected question re-selected blocked
+PASS missing required field blocked
+PASS unknown top-level field blocked
+PASS bad UTC time blocked
+PASS float forbidden blocked
+PASS invalid enum blocked
+PASS null required field blocked
+PASS candidate Need-ID dangling blocked
+PASS Selected Q-Version mismatch blocked
+PASS R1 hash mismatch blocked
+PASS R1 snapshot forbidden token blocked
+PASS missing Stop-Rule blocked
+PASS null Stop-Rule blocked
+PASS bad Freeze-Hash format blocked
+PASS wrong Freeze-Hash value rejected
+PASS Frozen-At not before Start blocked
+PASS duplicate key rejected
+PASS escaped duplicate key rejected
+hash: sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd
+passed: 44/44

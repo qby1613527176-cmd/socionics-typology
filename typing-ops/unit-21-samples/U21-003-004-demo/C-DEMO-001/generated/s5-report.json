@@ -1,0 +1,11 @@
+{
+  "Stage": "S5",
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "Canonical-Bytes": 5820,
+  "Selected-Questions": [
+    "Q-R2-01",
+    "Q-R2-02"
+  ],
+  "Need-Status": "frozen_pending_issue",
+  "Issued": false
+}

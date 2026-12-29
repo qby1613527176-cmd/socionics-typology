@@ -1,0 +1,5 @@
+# R1 Snapshot (fictional demo for U21-002)
+Case-Local-ID: C-DEMO-001
+R1-Report-ID: R1-DEMO-001
+Key-Uncertainty: H1 vs H2 cannot be distinguished on the current text: the only statement is about planning, not what the person actually does when the plan is interrupted.
+Candidate-Set: H1, H2

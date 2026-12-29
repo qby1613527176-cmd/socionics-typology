@@ -1,0 +1,21 @@
+{
+  "Stage-Sequence": [
+    "S0",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "S0": "PASS",
+  "S5": "PASS",
+  "S6": "ISSUED_PAUSED",
+  "S7": "R2_CLOSED",
+  "R1-And-Freeze-Unchanged": true,
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "Outcome": {
+    "Status": "R2_CLOSED",
+    "A-Support-Count": 1,
+    "B-Support-Count": 0,
+    "Usable-Count": 3,
+    "Rows": 8
+  }
+}

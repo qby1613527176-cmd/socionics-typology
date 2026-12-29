@@ -1,0 +1,9 @@
+Response-ID	Question-ID	Event-ID	Observation-type	Answer-status	Target-outcome	Evidence-use	Original-Response-ID	notes	Counted	Count-Reason
+RSP-DEMO-01	Q-R2-01	EV-001	real_past_event	ANSWERED_VALID	A-Support	supporting		actual event supports A	YES	supporting
+RSP-DEMO-02	Q-R2-01	EV-002	real_past_event	PARTIAL	B-Support	partial_only		partial B; not counted	NO	partial_only
+RSP-DEMO-03	Q-R2-02	N/A	self_evaluation	AMBIGUOUS	Mixed	non_supporting		mixed	NO	non_supporting
+RSP-DEMO-04	Q-R2-01	N/A	not_applicable	REFUSED	Unable	none		refused	NO	none
+RSP-DEMO-05	Q-R2-02	N/A	no_experience	NO_EXPERIENCE	No-Experience	none		no experience	NO	none
+RSP-DEMO-06	Q-R2-01	N/A	not_applicable	INVALID	Unable	none		invalid	NO	none
+RSP-DEMO-07	Q-R2-02	N/A	not_applicable	NO_RESPONSE	Unable	none		no response	NO	none
+RSP-DEMO-08	Q-R2-01	EV-001	real_past_event	DUPLICATE	A-Support	duplicate_not_counted	RSP-DEMO-01	duplicate of 01	NO	duplicate_not_counted

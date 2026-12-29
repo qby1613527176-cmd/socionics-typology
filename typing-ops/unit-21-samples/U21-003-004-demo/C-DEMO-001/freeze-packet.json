@@ -1,0 +1,196 @@
+{
+  "Freeze-Schema-Version": "1.1",
+  "Case-Local-ID": "C-DEMO-001",
+  "Round": "R2",
+  "Frozen-At": "2026-12-29T03:30:00Z",
+  "Trigger": {
+    "Conditions": [
+      {
+        "Condition": "1",
+        "Met": true,
+        "Evidence": "R1 closed; no Gate/required check pending"
+      },
+      {
+        "Condition": "2",
+        "Met": true,
+        "Evidence": "Key uncertainty H1 vs H2 affects candidate comparison"
+      },
+      {
+        "Condition": "3",
+        "Met": true,
+        "Evidence": "A concrete new observation can separate H1 and H2"
+      },
+      {
+        "Condition": "4",
+        "Met": true,
+        "Evidence": "Original questionnaire does not cover this exact discrimination target"
+      }
+    ],
+    "Coverage-Ref": "R1-Global-Domain-Coverage-C-DEMO-001",
+    "Gate-Status": "PASS"
+  },
+  "R1-Snapshot": {
+    "Version": "R1",
+    "Report-ID": "R1-DEMO-001",
+    "R1-Snapshot-SHA256": "sha256:9a5b64d5c39a41bbc03306c028e4b12bfbdc3b100b7183a769464e91e7fc6988",
+    "Key-Uncertainty": "H1 vs H2 cannot be distinguished on the current text: only planning is described, not what the person actually does when the plan is interrupted.",
+    "Candidate-Set": [
+      "H1",
+      "H2"
+    ]
+  },
+  "Need-IDs": [
+    {
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Gap": "R1 has only a general planning statement; no observed behavior when the plan is interrupted.",
+      "A": "H1",
+      "B": "H2",
+      "Theory-Version": "demo-1.0",
+      "Target-Object": "O1",
+      "Target-Attribute": "P1",
+      "Decision-Use": "U1",
+      "Evidence-Domains": [
+        "D24",
+        "D08"
+      ],
+      "Observable-Target": "What the person actually does in the first ten minutes after an interruption of a planned task.",
+      "Prediction-A": "H1: keeps the original priority order and returns to the interrupted step first.",
+      "Prediction-B": "H2: switches to whatever is most urgent at the moment, even if the original step is left unfinished.",
+      "Outcome-Rules": {
+        "A-Support": "Need-level rule: A-Support",
+        "B-Support": "Need-level rule: B-Support",
+        "Mixed": "Need-level rule: Mixed",
+        "Other": "Need-level rule: Other",
+        "No-Experience": "Need-level rule: No-Experience",
+        "Unable": "Need-level rule: Unable"
+      },
+      "Evidence-Admissibility": {
+        "real_past_event": "policy note for real_past_event",
+        "current_observable_behavior": "policy note for current_observable_behavior",
+        "hypothetical": "policy note for hypothetical",
+        "self_evaluation": "policy note for self_evaluation",
+        "no_experience": "policy note for no_experience"
+      },
+      "Decision-Impact": "A concrete event supporting A vs B changes the H1/H2 comparison; mixed/no-experience remains unresolved.",
+      "Stop-Condition": "If the answer is both/neither/no experience/unable, or does not describe an actual interruption, keep unresolved and do not re-ask the same target.",
+      "Status": "frozen_pending_issue",
+      "Minimum-Gate": {
+        "Passed": true,
+        "Missing": []
+      }
+    }
+  ],
+  "Candidates": [
+    {
+      "Question-ID": "Q-R2-01",
+      "Q-Version": "1",
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Stem": "请回忆最近一次你正在按计划做事却被突然打断的实际经历：打断后的头十分钟你实际先做了什么？请按先后顺序描述，不要只写你希望自己怎么做。",
+      "Response-Form": "open_narrative",
+      "Options": [],
+      "Allowed-Responses": [
+        "free_text",
+        "both",
+        "neither",
+        "other",
+        "no_experience",
+        "unable"
+      ],
+      "Target-Observation": "first ten minutes after an actual interruption of a planned task",
+      "Prediction-A": "H1: describes returning to the interrupted step first, preserving the original order.",
+      "Prediction-B": "H2: describes switching to the most urgent current matter, leaving the original step unfinished."
+    },
+    {
+      "Question-ID": "Q-R2-02",
+      "Q-Version": "1",
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Stem": "如果最近没有这样的经历，请说“没有遇到过”；不要为此编一个例子。若你既会先回到原步骤、也会先处理当下最急的事，请说明两种情况分别发生在什么条件下。",
+      "Response-Form": "open_narrative",
+      "Options": [],
+      "Allowed-Responses": [
+        "free_text",
+        "both",
+        "neither",
+        "other",
+        "no_experience",
+        "unable"
+      ],
+      "Target-Observation": "conditions stated when both return-first and switch-first occur",
+      "Prediction-A": "H1: any condition stated is tied to preserving the original order (e.g., deadline for the interrupted step).",
+      "Prediction-B": "H2: condition stated is tied to current urgency; original order is explicitly abandoned."
+    },
+    {
+      "Question-ID": "Q-CAND-03",
+      "Q-Version": "1",
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Stem": "你通常如何处理计划和情绪？请同时说明你希望别人怎么看你。",
+      "Response-Form": "open_narrative",
+      "Options": [],
+      "Allowed-Responses": [
+        "free_text",
+        "both",
+        "neither",
+        "other",
+        "no_experience",
+        "unable"
+      ],
+      "Target-Observation": "planning and emotion plus self-presentation (double-barreled; rejected in S3)",
+      "Prediction-A": "H1: a plan-first answer.",
+      "Prediction-B": "H2: an emotion-first answer."
+    }
+  ],
+  "Hard-Rejects": [
+    {
+      "Question-ID": "Q-CAND-03",
+      "Q-Version": "1",
+      "Reason": "double_barreled",
+      "Note": "同时问计划和情绪，无法归于单一目标"
+    }
+  ],
+  "Selected-Questions": [
+    {
+      "Question-ID": "Q-R2-01",
+      "Q-Version": "1"
+    },
+    {
+      "Question-ID": "Q-R2-02",
+      "Q-Version": "1"
+    }
+  ],
+  "Outcome-Map": {
+    "Q-R2-01": {
+      "A-Support": "Q-R2-01 outcome: A-Support",
+      "B-Support": "Q-R2-01 outcome: B-Support",
+      "Mixed": "Q-R2-01 outcome: Mixed",
+      "Other": "Q-R2-01 outcome: Other",
+      "No-Experience": "Q-R2-01 outcome: No-Experience",
+      "Unable": "Q-R2-01 outcome: Unable"
+    },
+    "Q-R2-02": {
+      "A-Support": "Q-R2-02 outcome: A-Support",
+      "B-Support": "Q-R2-02 outcome: B-Support",
+      "Mixed": "Q-R2-02 outcome: Mixed",
+      "Other": "Q-R2-02 outcome: Other",
+      "No-Experience": "Q-R2-02 outcome: No-Experience",
+      "Unable": "Q-R2-02 outcome: Unable"
+    }
+  },
+  "Evidence-Type": {
+    "Q-R2-01": "real_past_event",
+    "Q-R2-02": "self_evaluation"
+  },
+  "Non-blind": {
+    "Known-R1": false,
+    "Disclosure": "本问卷由第一轮争议驱动；生成时未显示 R1 首选类型/排名（Known-R1=false）；问卷非盲（non-blind）。"
+  },
+  "Response-Window": {
+    "Start": "2026-12-29T04:00:00Z",
+    "End": "2026-12-31T04:00:00Z",
+    "Mode": "async_text",
+    "On-Expiry": "close_unresolved",
+    "On-Partial": "use_valid_only",
+    "On-Refusal": "no_support"
+  },
+  "Stop-Rule": "同一 Need-ID/同一观察目标只发一轮；若回答混合/无经历/无效或仍不能区分 H1/H2，维持未决并停止；不得换词重问。",
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511"
+}

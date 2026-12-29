@@ -1,0 +1,19 @@
+$ python3 typing-ops/unit-21-runtime/u21.py precheck typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/freeze-packet.json --r1 typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/r1-snapshot.txt
+S0_OK
+exit=0
+
+$ python3 typing-ops/unit-21-runtime/u21.py render ... --outdir typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated
+S5_RENDERED typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated
+exit=0
+
+$ python3 typing-ops/unit-21-runtime/u21.py issue ... --semantic-review typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/semantic-review.json --issued-at 2026-12-29T03:45:00Z
+ISSUED_PAUSED typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/issuance.json
+exit=0
+
+$ python3 typing-ops/unit-21-runtime/u21.py respond ... --outdir typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated
+R2_CLOSED
+exit=0
+
+$ python3 typing-ops/unit-21-runtime/u21.py verify-case typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001
+R2_CLOSED UNCHANGED
+exit=0

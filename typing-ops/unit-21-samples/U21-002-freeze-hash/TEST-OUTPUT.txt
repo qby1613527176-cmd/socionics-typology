@@ -1,7 +1,7 @@
-CANONICALIZATION TEST REPORT (U21-002 sample, Freeze-Hash v1.0)
+CANONICALIZATION TEST REPORT (U21-002 sample, Freeze-Hash v1.1)
 PASS packet validates (incl. R1)
-PASS Freeze-Hash matches current canonical payload | sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd
-PASS canonical.json == canonical_bytes(packet) | 5813 bytes
+PASS Freeze-Hash matches current canonical payload | sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511
+PASS canonical.json == canonical_bytes(packet) | 5820 bytes
 PASS canonical.json has no BOM/trailing newline
 PASS canonical.sha256 == Freeze-Hash
 PASS display-only/key-order/derived metadata -> same hash
@@ -21,6 +21,7 @@ PASS R1-Snapshot change -> different hash
 PASS Allowed-Responses change -> different hash
 PASS Hard-Rejects note change -> different hash
 PASS Selected order change -> different hash
+PASS Options order change -> different hash
 PASS mutated packet with old Freeze-Hash rejected
 PASS unordered set arrays -> same hash
 PASS Trigger.Conditions reorder blocked (order 1..4 fixed)
@@ -43,5 +44,6 @@ PASS wrong Freeze-Hash value rejected
 PASS Frozen-At not before Start blocked
 PASS duplicate key rejected
 PASS escaped duplicate key rejected
-hash: sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd
-passed: 44/44
+PASS legacy v1.0 vector still passes (44/44, old hash)
+hash: sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511
+passed: 46/46

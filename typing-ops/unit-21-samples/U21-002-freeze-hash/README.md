@@ -13,7 +13,7 @@
 | `canonical.sha256` | canonical 字节的 SHA-256（与 `Freeze-Hash` 去前缀一致） |
 | `recompute_freeze_hash.py` | 参考实现 + 结构校验 + 44 项测试（Python 标准库） |
 | `independent_recompute.mjs` | 第二实现（Node 标准库；只做 canonical 字节/SHA-256 交叉复算，不做语义/全量校验） |
-| `TEST-OUTPUT.txt` | 实际 44/44 测试输出 |
+| `TEST-OUTPUT.txt` | 实际 46/46 测试输出 |
 | `SAMPLE-TEST-REPORT.md` | 测试项、结果与未覆盖边界 |
 
 ## 复算
@@ -24,9 +24,11 @@ node typing-ops/unit-21-samples/U21-002-freeze-hash/independent_recompute.mjs
 python3 typing-ops/unit-21-samples/U21-002-freeze-hash/recompute_freeze_hash.py --tests
 ```
 
-- 当前 `Freeze-Hash`：`sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd`
-- canonical 字节：5,813 字节；Python 参考实现与 Node 第二实现得到相同 SHA-256，并都与 `canonical.json` 字节及 `canonical.sha256` 一致。
-- **边界**：本样例只证明 canonicalization/哈希/引用结构与列出的反例；不证明 A/B 预测真有区分力、问题不诱导或回答支持目标；语义审查仍按 21.6.8.3 留证并需独立复核，不自动 PASS。
+- 当前 `Freeze-Hash`：`sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511`
+- canonical 字节：**5,820 字节**；Python 参考实现与 Node 第二实现得到相同 SHA-256，并都与 `canonical.json` 字节及 `canonical.sha256` 一致。
+- **Schema 版本**：本目录为 **v1.1**（`Options` 展示顺序属于冻结内容；`Need.Status=frozen_pending_issue`，发卷事实由 S6 `issuance.json` 记录）。`legacy-v1.0/` 保留旧 v1.0 样例与 44/44 测试（旧哈希 `sha256:d10666f2…f0fbd`），不静默改变旧版含义。
+
+**边界**：本样例只证明 canonicalization/哈希/引用结构与列出的反例；不证明 A/B 预测真有区分力、问题不诱导或回答支持目标；语义审查仍按 21.6.8.3 留证并需独立复核，不自动 PASS。
 
 ## 规范化摘要（详见 21.6.2A）
 

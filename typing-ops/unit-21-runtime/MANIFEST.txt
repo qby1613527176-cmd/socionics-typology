@@ -1,0 +1,28 @@
+U21-003/004 v7.17.6 交付 manifest
+生成时间: 2026-12-29
+
+SHA-256  file
+72025d1898a0f73311939659334c4c756f69f4812f5b6817b597a5fd02dfd25f  references/19-typing-workflow.md
+a52f70adec220c6ea41cd87b6ba82c0612eb0a6fe94fe8ffdda71a6c0b979bee  typing-ops/qbank-spec.md
+c70e2f9ab2418417648f62581c10a24d58214c8350ac27bd4ea0d2e11e5b0a25  typing-ops/unit-21-runtime/u21.py
+95e7dc98f312263ccfec58f1f89cfa2959db6e315e54be580a24bce28fc55cec  typing-ops/unit-21-runtime/response-template.tsv
+e7d30d046b5e37d55ee8784d5ad5fd98708d42247b2ffcc354c20fec247056cc  typing-ops/unit-21-runtime/response-schema.json
+d1a6c5147568bd2548337b897fe5b5375ec924a760a35ed0f21c205654aaf023  typing-ops/unit-21-runtime/README.md
+e70d81050ca98a70f72ada47f4dc22d676280d525575306c0e4ad7aeec7548d0  typing-ops/unit-21-runtime/test_u21.py
+bf1aa20ce4791c629185ee3b04368d0695b0027c45440b5651d8f77863e73972  typing-ops/unit-21-runtime/TEST-OUTPUT.txt
+2ee60ad6b13cc2b0815ce20df845d7b99dc7f4656afb698bd43b3d1b88a4bc70  typing-ops/unit-21-samples/U21-002-freeze-hash/freeze-packet.json
+c58f816b692778e2296f6e4126c63bd77979f97a884d9a03535a2621bffa7d05  typing-ops/unit-21-samples/U21-002-freeze-hash/README.md
+3c999a487d42f3c62c9e2b0df490aaed2d0e5f525397bcc0ce4f72efa7bd2e27  typing-ops/unit-21-samples/U21-002-freeze-hash/TEST-OUTPUT.txt
+f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511  typing-ops/unit-21-samples/U21-002-freeze-hash/canonical.json
+d36de461202f208c9af5716d641b2e3cc8cb02a2e5ecc7d7d797284bffa0e129  typing-ops/unit-21-samples/U21-002-freeze-hash/legacy-v1.0/freeze-packet.json
+9ba0d220c2827909ff10cc2e92b954220f0c61fd629669add2a6e75384cab59d  typing-ops/unit-21-samples/U21-003-004-demo/README.md
+974928e53159408e9d9d5c0b4b84e5bba05e04fa7da3710d4e5382f4c27fb48f  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/RUN-LOG.txt
+2ee60ad6b13cc2b0815ce20df845d7b99dc7f4656afb698bd43b3d1b88a4bc70  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/freeze-packet.json
+6e105ef4443ef86f4fab3a8c754b21cec746f5e2f47b2c568c30801493f06463  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/semantic-review.json
+b1d1570e23ac3a0bcca36c72afeab0ec95b8eee4d7568553ae441dc492d1da6b  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/responses-all-statuses.tsv
+d0ddc6d98890b4813a6c3aa26d81991a0942cfecbe3f710f7813b96cb6021989  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/respondent-questionnaire.md
+7d226598affa44060f32981f2b7eba7f4783c900ed6c2ee91368242a5a169a62  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/response-template.tsv
+28c5bf4b206a4d24c9862fb1b2cca5e0749124e556400d2e48cda241e6a52ea0  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/issuance.json
+73c07a22f4002012be07ddd2f0dc965c621b25993d25d87957ff8e9c0ad4a5f5  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/r2-diff.tsv
+fac2f96a8c64a2f2f1f309ed560e4d530e2d2991cd2ea332ffab733ddbaaed7b  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/closure.json
+2d13fba863f29db68113aa5f497d5e5108ebc79f8d4d9c3e6aa74977b8f9cde5  typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/verify-report.json

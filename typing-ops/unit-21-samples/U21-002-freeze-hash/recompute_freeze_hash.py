@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SCHEMA = "1.0"
+SCHEMA = "1.1"
 UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 HEX64 = re.compile(r"^sha256:[0-9a-f]{64}$")
 REQUIRED_TOP = [
@@ -29,7 +29,7 @@ REJECT_REASONS = {"no_discrimination","duplicate","reword_duplicate","unanswerab
 RESPONSE_FORMS = {"open_narrative","single_choice","multi_choice","scale","other"}
 ALLOWED_TOKENS = {"free_text","single_option","multi_option","both","neither","other","no_experience","unable"}
 MUST_ALLOW = {"both","neither","no_experience","unable"}
-NEED_STATUS = {"pending_question_selection","has_candidate","frozen_issued","answered_pending_review",
+NEED_STATUS = {"pending_question_selection","has_candidate","frozen_pending_issue","answered_pending_review",
                "closed","unresolved","no_qualified_question"}
 OUTCOME_KEYS = ["A-Support","B-Support","Mixed","Other","No-Experience","Unable"]
 EV_TYPES = {"real_past_event","current_observable_behavior","hypothetical","self_evaluation","no_experience"}
@@ -80,8 +80,8 @@ def norm(obj, key=None):
         return norm_string(obj)
     if isinstance(obj, list):
         arr = [norm(x, key) for x in obj]
-        if key in ("Need-IDs", "Candidates", "Hard-Rejects", "Options"):
-            idk = {"Need-IDs": "Need-ID", "Candidates": "Question-ID", "Hard-Rejects": "Question-ID", "Options": "Option-ID"}[key]
+        if key in ("Need-IDs", "Candidates", "Hard-Rejects"):
+            idk = {"Need-IDs": "Need-ID", "Candidates": "Question-ID", "Hard-Rejects": "Question-ID"}[key]
             if not all(isinstance(x, dict) and isinstance(x.get(idk), str) for x in arr):
                 raise ValueError("%s must be objects with string %s" % (key, idk))
             arr = sorted(arr, key=lambda x: x[idk])
@@ -89,7 +89,7 @@ def norm(obj, key=None):
             if not all(isinstance(x, str) for x in arr):
                 raise ValueError("%s must be strings" % key)
             arr = sorted(arr)
-        # Selected-Questions, Options, Trigger.Conditions preserve declared order
+        # Selected-Questions, Options, Trigger.Conditions preserve declared order (Options is frozen content)
         return arr
     if isinstance(obj, dict):
         out = {}
@@ -143,7 +143,7 @@ def validate_packet(packet, r1_bytes=None):
     if unk:
         errs.append("unknown top fields (schema must bump): " + ",".join(sorted(unk)))
     if packet.get("Freeze-Schema-Version") != SCHEMA:
-        errs.append("Freeze-Schema-Version must be 1.0")
+        errs.append("Freeze-Schema-Version must be 1.1")
     if packet.get("Round") != "R2":
         errs.append("Round must be R2")
     if not _str_nonempty(packet.get("Case-Local-ID")):
@@ -207,7 +207,7 @@ def validate_packet(packet, r1_bytes=None):
             if not isinstance(dom, list) or not dom or any(not (isinstance(d,str) and re.match(r"^D(0[1-9]|[12][0-9]|3[0-2])$", d)) for d in dom):
                 errs.append("Need-ID %s: Evidence-Domains must be D01..D32 array" % nid)
             if n.get("Status") not in NEED_STATUS: errs.append("Need-ID %s: bad Status" % nid)
-            elif n.get("Status") != "frozen_issued": errs.append("Need-ID %s: Status must be frozen_issued at freeze" % nid)
+            elif n.get("Status") != "frozen_pending_issue": errs.append("Need-ID %s: Status must be frozen_pending_issue at freeze (S5; issue is S6)" % nid)
             if n.get("Prediction-A") == n.get("Prediction-B"): errs.append("Need-ID %s: A/B predictions must differ literally" % nid)
             mg = n.get("Minimum-Gate")
             errs += ["Need-ID %s Minimum-Gate: %s" % (nid, e) for e in _keys(mg, ["Passed","Missing"])]
@@ -443,6 +443,15 @@ def run_tests():
             rec(name + " -> different hash", freeze_hash(mut) != got)
         except Exception as e:
             rec(name + " -> different hash", False, "validation failed: " + str(e)[:120])
+    # Options display order is frozen content: reordering changes hash; changing form/options valid
+    opt1 = copy.deepcopy(packet); q = opt1["Candidates"][2]
+    q["Response-Form"] = "single_choice"; q["Options"] = [{"Option-ID":"A","Text":"alpha"},{"Option-ID":"B","Text":"beta"}]
+    q["Allowed-Responses"] = q["Allowed-Responses"] + ["single_option"]
+    opt2 = copy.deepcopy(opt1); opt2["Candidates"][2]["Options"].reverse()
+    try:
+        rec("Options order change -> different hash", freeze_hash(opt1) != freeze_hash(opt2) and validate_packet(opt1) == [] and validate_packet(opt2) == [])
+    except Exception as e:
+        rec("Options order change -> different hash", False, str(e)[:120])
     # old hash cannot be reused after mutation
     mut = copy.deepcopy(packet)
     mut["Outcome-Map"]["Q-R2-01"]["A-Support"] = "changed"
@@ -488,7 +497,15 @@ def run_tests():
             load_strict(txt); rec(label + " rejected", False)
         except Exception:
             rec(label + " rejected", True)
-    print("CANONICALIZATION TEST REPORT (U21-002 sample, Freeze-Hash v1.0)")
+    # legacy v1.0 test vector preserved in legacy-v1.0/ (old schema; old hash d106...)
+    try:
+        import subprocess
+        lp = ROOT / "legacy-v1.0" / "recompute_freeze_hash.py"
+        r = subprocess.run([sys.executable, str(lp), "--tests"], capture_output=True, text=True) if lp.exists() else None
+        rec("legacy v1.0 vector still passes (44/44, old hash)", bool(r and r.returncode == 0 and "passed: 44/44" in r.stdout and "d10666f2" in r.stdout))
+    except Exception as e:
+        rec("legacy v1.0 vector still passes (44/44, old hash)", False, str(e)[:120])
+    print("CANONICALIZATION TEST REPORT (U21-002 sample, Freeze-Hash v1.1)")
     for name, ok, detail in results:
         print(("PASS " if ok else "FAIL ") + name + ((" | " + detail) if detail else ""))
     print("hash:", got)

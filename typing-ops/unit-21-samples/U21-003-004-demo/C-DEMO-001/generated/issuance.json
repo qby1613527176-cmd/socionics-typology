@@ -1,0 +1,15 @@
+{
+  "Issuance-Schema-Version": "1.0",
+  "Issuance-ID": "ISS-C-DEMO-001-R2-01",
+  "Case-Local-ID": "C-DEMO-001",
+  "Round": "R2",
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "R1-Snapshot-SHA256": "sha256:9a5b64d5c39a41bbc03306c028e4b12bfbdc3b100b7183a769464e91e7fc6988",
+  "Issued-At": "2026-12-29T03:45:00Z",
+  "Issued-By": "DEMO-ISSUER",
+  "Channel": "async_text",
+  "State": "ISSUED_PAUSED",
+  "Freeze-Packet-Status-At-Issue": "frozen_pending_issue",
+  "Semantic-Review-ID": "SR-C-DEMO-001-R2-01",
+  "Semantic-Review-SHA256": "sha256:6e105ef4443ef86f4fab3a8c754b21cec746f5e2f47b2c568c30801493f06463"
+}

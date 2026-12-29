@@ -1,0 +1,12 @@
+{
+  "Status": "R2_CLOSED",
+  "A-Support-Count": 1,
+  "B-Support-Count": 0,
+  "Usable-Count": 3,
+  "Rows": 8,
+  "Freeze-Unchanged": true,
+  "R1-Unchanged": true,
+  "Issuance-ID": "ISS-C-DEMO-001-R2-01",
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "Same-Event-Duplicates-Not-Counted": 1
+}

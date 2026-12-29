@@ -1,0 +1,44 @@
+{
+  "Semantic-Review-Schema-Version": "1.0",
+  "Review-ID": "SR-C-DEMO-001-R2-01",
+  "Case-Local-ID": "C-DEMO-001",
+  "Round": "R2",
+  "Reviewed-Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "Reviewer-ID": "REVIEWER-DEMO-INDEPENDENT-01",
+  "Independent": true,
+  "Disposition": "PASS",
+  "Signed-At": "2026-12-29T03:40:00Z",
+  "Checks": [
+    {
+      "Check": "AB-predictions-distinguishable",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    },
+    {
+      "Check": "question-neutrality",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    },
+    {
+      "Check": "bridge-adequacy",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    },
+    {
+      "Check": "response-supports-target",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    },
+    {
+      "Check": "independence-contamination",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    },
+    {
+      "Check": "disclosure-and-derived-view",
+      "Result": "PASS",
+      "Evidence": "fictional demo review; QA only"
+    }
+  ],
+  "Notes": "Fictional demo only; independent reviewer signature placeholder for the test fixture."
+}

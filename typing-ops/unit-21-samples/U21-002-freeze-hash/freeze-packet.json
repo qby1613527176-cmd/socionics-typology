@@ -1,5 +1,5 @@
 {
-  "Freeze-Schema-Version": "1.0",
+  "Freeze-Schema-Version": "1.1",
   "Case-Local-ID": "C-DEMO-001",
   "Round": "R2",
   "Frozen-At": "2026-12-29T03:30:00Z",
@@ -73,7 +73,7 @@
       },
       "Decision-Impact": "A concrete event supporting A vs B changes the H1/H2 comparison; mixed/no-experience remains unresolved.",
       "Stop-Condition": "If the answer is both/neither/no experience/unable, or does not describe an actual interruption, keep unresolved and do not re-ask the same target.",
-      "Status": "frozen_issued",
+      "Status": "frozen_pending_issue",
       "Minimum-Gate": {
         "Passed": true,
         "Missing": []
@@ -192,5 +192,5 @@
     "On-Refusal": "no_support"
   },
   "Stop-Rule": "同一 Need-ID/同一观察目标只发一轮；若回答混合/无经历/无效或仍不能区分 H1/H2，维持未决并停止；不得换词重问。",
-  "Freeze-Hash": "sha256:d10666f288c8e4493cb638dd8bdf79cc91ffaee90858f33d42cadf69059f0fbd"
+  "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511"
 }
