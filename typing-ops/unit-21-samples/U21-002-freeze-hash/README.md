@@ -11,7 +11,7 @@
 | `r1-snapshot.txt` | 虚构 R1 快照；`R1-Snapshot-SHA256` = 此文件**原始字节**的 SHA-256 |
 | `canonical.json` | 规范化字节（UTF-8；无空白、键/数组规范化；不含 `Freeze-Hash`） |
 | `canonical.sha256` | canonical 字节的 SHA-256（与 `Freeze-Hash` 去前缀一致） |
-| `recompute_freeze_hash.py` | 参考实现 + 结构校验 + 44 项测试（Python 标准库） |
+| `recompute_freeze_hash.py` | 参考实现 + 结构校验 + 46 项测试（Python 标准库） |
 | `independent_recompute.mjs` | 第二实现（Node 标准库；只做 canonical 字节/SHA-256 交叉复算，不做语义/全量校验） |
 | `TEST-OUTPUT.txt` | 实际 46/46 测试输出 |
 | `SAMPLE-TEST-REPORT.md` | 测试项、结果与未覆盖边界 |

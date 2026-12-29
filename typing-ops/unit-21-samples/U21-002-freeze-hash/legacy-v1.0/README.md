@@ -1,4 +1,4 @@
-# U21-002 Freeze-Hash 规范化验证样例（虚构；非真实案例）
+# U21-002 Freeze-Hash 规范化验证样例（v1.0 历史向量；虚构；非真实案例）
 
 > 目的：验证 19 号文档 21.6.2A 的 Freeze-Hash 规范可复算，以及“展示变更不改变哈希、语义字段变更必然改变哈希、旧哈希不可复用”。
 > 全部内容虚构（`C-DEMO-001`/`H1`/`H2`），不含真实答卷/真人/判型结论；不能作为类型判断材料。
@@ -30,4 +30,4 @@ python3 typing-ops/unit-21-samples/U21-002-freeze-hash/recompute_freeze_hash.py 
 
 ## 规范化摘要（详见 21.6.2A）
 
-删除 `Freeze-Hash`/`Derived-Views`/`Storage-Metadata` → 字符串仅 CRLF/CR→LF（不做 Unicode 归一/trim）→ 对象键按 Unicode 码点升序 → `Need-IDs`/`Candidates`/`Hard-Rejects` 按 ID 升序、`Evidence-Domains`/`Allowed-Responses`/`Candidate-Set` 按字符串升序、`Selected-Questions`/`Trigger.Conditions`/`Options` 保序 → 无空白 UTF-8 JSON（`ensure_ascii=False`）→ `sha256:<64 位小写 hex>`。参考实现严格解析重复键（含 `\u` 等价重复）并拒绝浮点、未知字段、缺失必填、非法 UTC/枚举。
+删除 `Freeze-Hash`/`Derived-Views`/`Storage-Metadata` → 字符串仅 CRLF/CR→LF（不做 Unicode 归一/trim）→ 对象键按 Unicode 码点升序 → `Need-IDs`/`Candidates`/`Hard-Rejects` 按 ID 升序、`Evidence-Domains`/`Allowed-Responses`/`Candidate-Set` 按字符串升序、`Selected-Questions`/`Trigger.Conditions` 保序；`Options` 按 `Option-ID` 排序（v1.0 历史语义；样例 Options 为空） → 无空白 UTF-8 JSON（`ensure_ascii=False`）→ `sha256:<64 位小写 hex>`。参考实现严格解析重复键（含 `\u` 等价重复）并拒绝浮点、未知字段、缺失必填、非法 UTC/枚举。
