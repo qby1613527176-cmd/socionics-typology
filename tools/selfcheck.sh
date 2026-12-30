@@ -35,7 +35,7 @@ for u,s in units:
     for j in range(s,len(L)):
         if not out[j] and L[j].startswith('# '): e=j; break
     seg='\n'.join(L[s-1:e])
-    if u=='21': continue  # 工具/附录区，非执行单元
+    if u in ('21','22','23','24'): continue  # 工具/条件分支区，非执行单元
     need=['## %s.0 本单元契约'%u,'| 地址 |','| ① 重读流程段 |','| ② 完整读必读 |','| ③ 写盘 |','| ④ 出口 |']
     lack=[k for k in need if k not in seg]
     if lack: miss.append((u,lack))
