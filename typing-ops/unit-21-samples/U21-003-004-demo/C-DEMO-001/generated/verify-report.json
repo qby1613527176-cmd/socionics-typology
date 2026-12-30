@@ -9,13 +9,35 @@
   "S5": "PASS",
   "S6": "ISSUED_PAUSED",
   "S7": "R2_CLOSED",
+  "Invocation-Exit": "R2_CLOSED",
+  "Case-Lifecycle-State": "CLOSED",
   "R1-And-Freeze-Unchanged": true,
   "Freeze-Hash": "sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511",
+  "Need-Results": [
+    {
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Status": "RESOLVED_A",
+      "A-Support-Count": 1,
+      "B-Support-Count": 0,
+      "Valid-Rows": 6
+    }
+  ],
   "Outcome": {
     "Status": "R2_CLOSED",
+    "Invocation-Exit": "R2_CLOSED",
+    "Case-Lifecycle-State": "CLOSED",
     "A-Support-Count": 1,
     "B-Support-Count": 0,
     "Usable-Count": 3,
-    "Rows": 8
+    "Rows": 8,
+    "Need-Results": [
+      {
+        "Need-ID": "N-C-DEMO-001-R2-01",
+        "Status": "RESOLVED_A",
+        "A-Support-Count": 1,
+        "B-Support-Count": 0,
+        "Valid-Rows": 6
+      }
+    ]
   }
 }

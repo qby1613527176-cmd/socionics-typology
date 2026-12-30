@@ -1,0 +1,16 @@
+{
+  "Qbank-Version": "demo-index-1",
+  "Scope": "fictional demo index; not real qbank",
+  "Entries": [
+    {
+      "Question-ID": "Q-QB-002",
+      "Q-Version": "1",
+      "Reviewed-Need-IDs": [
+        "N-C-DEMO-001-R2-01"
+      ],
+      "Fit": "excluded",
+      "Reason": "no_discrimination",
+      "Target-Observation": "same domain but no A/B difference"
+    }
+  ]
+}

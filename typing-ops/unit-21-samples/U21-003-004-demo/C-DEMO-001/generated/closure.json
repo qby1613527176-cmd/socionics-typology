@@ -1,9 +1,20 @@
 {
+  "Invocation-Exit": "R2_CLOSED",
+  "Case-Lifecycle-State": "CLOSED",
   "Status": "R2_CLOSED",
   "A-Support-Count": 1,
   "B-Support-Count": 0,
   "Usable-Count": 3,
   "Rows": 8,
+  "Need-Results": [
+    {
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Status": "RESOLVED_A",
+      "A-Support-Count": 1,
+      "B-Support-Count": 0,
+      "Valid-Rows": 6
+    }
+  ],
   "Freeze-Unchanged": true,
   "R1-Unchanged": true,
   "Issuance-ID": "ISS-C-DEMO-001-R2-01",

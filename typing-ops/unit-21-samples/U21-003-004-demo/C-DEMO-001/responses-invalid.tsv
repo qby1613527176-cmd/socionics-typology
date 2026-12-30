@@ -1,5 +1,5 @@
 Response-ID	Question-ID	Event-ID	Observation-type	Answer-status	Target-outcome	Evidence-use	Original-Response-ID	notes
-RSP-DEMO-I1	Q-R2-01	N/A	not_applicable	REFUSED	Unable	none		refused
-RSP-DEMO-I2	Q-R2-02	N/A	no_experience	NO_EXPERIENCE	No-Experience	none		no experience
-RSP-DEMO-I3	Q-R2-02	N/A	not_applicable	NO_RESPONSE	Unable	none		no response
-RSP-DEMO-I4	Q-R2-01	N/A	not_applicable	INVALID	Unable	none		invalid
+RSP-DEMO-I1	Q-R2-01	N/A	not_applicable	INVALID	Unable	none		invalid 1
+RSP-DEMO-I2	Q-R2-02	N/A	not_applicable	INVALID	Unable	none		invalid 2
+RSP-DEMO-I3	Q-R2-02	N/A	not_applicable	INVALID	Unable	none		invalid 3
+RSP-DEMO-I4	Q-R2-01	N/A	not_applicable	INVALID	Unable	none		invalid 4

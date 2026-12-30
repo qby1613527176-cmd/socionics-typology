@@ -1,32 +1,146 @@
 {
   "schema_version": "1.0",
   "description": "U21-004 response record schema (21.6.4/21.6.8.1); TSV columns are the nine keys below.",
-  "columns": ["Response-ID", "Question-ID", "Event-ID", "Observation-type", "Answer-status", "Target-outcome", "Evidence-use", "Original-Response-ID", "notes"],
+  "columns": [
+    "Response-ID",
+    "Question-ID",
+    "Event-ID",
+    "Observation-type",
+    "Answer-status",
+    "Target-outcome",
+    "Evidence-use",
+    "Original-Response-ID",
+    "notes"
+  ],
   "enums": {
-    "Answer-status": ["ANSWERED_VALID", "PARTIAL", "REFUSED", "NO_EXPERIENCE", "AMBIGUOUS", "DUPLICATE", "INVALID", "NO_RESPONSE"],
-    "Target-outcome": ["A-Support", "B-Support", "Mixed", "Other", "No-Experience", "Unable"],
-    "Observation-type": ["real_past_event", "current_observable_behavior", "hypothetical", "self_evaluation", "no_experience", "not_applicable"],
-    "Evidence-use": ["supporting", "non_supporting", "partial_only", "duplicate_not_counted", "none"]
+    "Answer-status": [
+      "ANSWERED_VALID",
+      "PARTIAL",
+      "REFUSED",
+      "NO_EXPERIENCE",
+      "AMBIGUOUS",
+      "DUPLICATE",
+      "INVALID",
+      "NO_RESPONSE"
+    ],
+    "Target-outcome": [
+      "A-Support",
+      "B-Support",
+      "Mixed",
+      "Other",
+      "No-Experience",
+      "Unable"
+    ],
+    "Observation-type": [
+      "real_past_event",
+      "current_observable_behavior",
+      "hypothetical",
+      "self_evaluation",
+      "no_experience",
+      "not_applicable"
+    ],
+    "Evidence-use": [
+      "supporting",
+      "non_supporting",
+      "partial_only",
+      "duplicate_not_counted",
+      "none"
+    ]
   },
   "sentinels": {
     "Event-ID": "EV-<id> for real_past_event/current_observable_behavior; N/A for hypothetical/self_evaluation/no_experience/not_applicable",
     "Original-Response-ID": "blank except DUPLICATE; must reference a non-DUPLICATE row of the same question+event"
   },
   "status_rules": {
-    "ANSWERED_VALID": {"Target-outcome": ["A-Support", "B-Support", "Mixed", "Other"], "Observation-type": "must equal frozen Evidence-Type", "Evidence-use": "supporting iff A/B else non_supporting", "Event-ID": "EV-* if frozen evidence is real/current; else N/A"},
-    "PARTIAL": {"Target-outcome": ["A-Support", "B-Support", "Mixed", "Other"], "Observation-type": "must equal frozen Evidence-Type", "Evidence-use": "partial_only", "Event-ID": "EV-* if frozen evidence is real/current; else N/A"},
-    "AMBIGUOUS": {"Target-outcome": ["Mixed", "Unable"], "Observation-type": ["frozen Evidence-Type", "not_applicable"], "Evidence-use": "non_supporting", "Event-ID": "EV-* if Observation-type is real/current; else N/A"},
-    "REFUSED": {"Target-outcome": "Unable", "Observation-type": "not_applicable", "Evidence-use": "none", "Event-ID": "N/A"},
-    "NO_RESPONSE": {"Target-outcome": "Unable", "Observation-type": "not_applicable", "Evidence-use": "none", "Event-ID": "N/A"},
-    "INVALID": {"Target-outcome": "Unable", "Observation-type": "not_applicable", "Evidence-use": "none", "Event-ID": "N/A"},
-    "NO_EXPERIENCE": {"Target-outcome": "No-Experience", "Observation-type": "no_experience", "Evidence-use": "none", "Event-ID": "N/A"},
-    "DUPLICATE": {"Target-outcome": "same as original", "Observation-type": "same as original", "Evidence-use": "duplicate_not_counted", "Event-ID": "same as original", "Original-Response-ID": "required"}
+    "ANSWERED_VALID": {
+      "Target-outcome": [
+        "A-Support",
+        "B-Support",
+        "Mixed",
+        "Other"
+      ],
+      "Observation-type": "must equal frozen Evidence-Type",
+      "Evidence-use": "supporting iff A/B else non_supporting",
+      "Event-ID": "EV-* if frozen evidence is real/current; else N/A"
+    },
+    "PARTIAL": {
+      "Target-outcome": [
+        "A-Support",
+        "B-Support",
+        "Mixed",
+        "Other"
+      ],
+      "Observation-type": "must equal frozen Evidence-Type",
+      "Evidence-use": "partial_only",
+      "Event-ID": "EV-* if frozen evidence is real/current; else N/A"
+    },
+    "AMBIGUOUS": {
+      "Target-outcome": [
+        "Mixed",
+        "Unable"
+      ],
+      "Observation-type": [
+        "frozen Evidence-Type",
+        "not_applicable"
+      ],
+      "Evidence-use": "non_supporting",
+      "Event-ID": "EV-* if Observation-type is real/current; else N/A"
+    },
+    "REFUSED": {
+      "Target-outcome": "Unable",
+      "Observation-type": "not_applicable",
+      "Evidence-use": "none",
+      "Event-ID": "N/A"
+    },
+    "NO_RESPONSE": {
+      "Target-outcome": "Unable",
+      "Observation-type": "not_applicable",
+      "Evidence-use": "none",
+      "Event-ID": "N/A"
+    },
+    "INVALID": {
+      "Target-outcome": "Unable",
+      "Observation-type": "not_applicable",
+      "Evidence-use": "none",
+      "Event-ID": "N/A"
+    },
+    "NO_EXPERIENCE": {
+      "Target-outcome": "No-Experience",
+      "Observation-type": "no_experience",
+      "Evidence-use": "none",
+      "Event-ID": "N/A"
+    },
+    "DUPLICATE": {
+      "Target-outcome": "same as original",
+      "Observation-type": "same as original",
+      "Evidence-use": "duplicate_not_counted",
+      "Event-ID": "same as original",
+      "Original-Response-ID": "required"
+    }
   },
   "closure_summary": {
-    "counted": "only rows with Evidence-use=supporting",
-    "R2_CLOSED": "exactly one of A-Support/B-Support counted > 0 (and the other ==0) with no contradiction",
-    "R2_UNRESOLVED": "both A/B >0, or no supporting evidence but usable rows exist (ANSWERED_VALID/PARTIAL/AMBIGUOUS)",
-    "R2_INVALID": "no usable rows (all REFUSED/NO_RESPONSE/INVALID/NO_EXPERIENCE or duplicates)"
+    "per_need": "每个冻结 Need-ID 单独计算；仅 Evidence-use=supporting 计支持；同 Event-ID 去重；DUPLICATE 不计；单 Need 一侧>0且另一侧=0→RESOLVED_A/B，否则 UNRESOLVED",
+    "R2_CLOSED": "所有冻结 Need-ID 均 RESOLVED_A/B",
+    "R2_UNRESOLVED": "存在有效回答（含 NO_EXPERIENCE/REFUSED/NO_RESPONSE/PARTIAL/AMBIGUOUS/Mixed/Other）但至少一个 Need 未达预注册闭合条件；零回答到期也归此（Expired）",
+    "R2_INVALID": "无有效回答且所有登记记录均为 INVALID，或执行/数据非法；NO_EXPERIENCE 本身不判无效"
   },
-  "authority": "回收登记表是权威回答记录；不得回写 Freeze Packet；模板由 Freeze Packet Selected/Outcome/Evidence 派生。"
+  "authority": "回收登记表是权威回答记录；不得回写 Freeze Packet；模板由 Freeze Packet Selected/Outcome/Evidence 派生。",
+  "lifecycle": {
+    "Invocation-Exit": [
+      "NO_QUESTION",
+      "ISSUED_PAUSED",
+      "R2_CLOSED",
+      "R2_UNRESOLVED",
+      "R2_INVALID",
+      "WAITING_ANSWER"
+    ],
+    "Case-Lifecycle-State": [
+      "NO_QUESTION",
+      "WAITING_ANSWER",
+      "CLOSED",
+      "UNRESOLVED",
+      "INVALID"
+    ],
+    "ISSUED_PAUSED": "调用退出/等待，不是案例终态；S7 可恢复"
+  }
 }

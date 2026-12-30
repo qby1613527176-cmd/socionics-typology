@@ -1,0 +1,38 @@
+{
+  "Retrieval-Schema-Version": "1.0",
+  "Case-Local-ID": "C-DEMO-001",
+  "Round": "R2",
+  "Qbank-Version": "demo-index-1",
+  "Qbank-Index-Scope": "fictional demo index; not real qbank",
+  "Note": "qualification requires specific Need-ID review; D01-D32 label match alone is not qualification",
+  "Need-Results": [
+    {
+      "Need-ID": "N-C-DEMO-001-R2-01",
+      "Decision": "GENERATE_NEW",
+      "Matched-Existing": [
+        {
+          "Question-ID": "Q-R2-01",
+          "Q-Version": "1",
+          "Source": "generated"
+        },
+        {
+          "Question-ID": "Q-R2-02",
+          "Q-Version": "1",
+          "Source": "generated"
+        },
+        {
+          "Question-ID": "Q-CAND-03",
+          "Q-Version": "1",
+          "Source": "generated"
+        }
+      ],
+      "Excluded-Existing": [
+        {
+          "Question-ID": "Q-QB-002",
+          "Q-Version": "1",
+          "Reason": "no_discrimination"
+        }
+      ]
+    }
+  ]
+}

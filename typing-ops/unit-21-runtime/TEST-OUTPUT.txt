@@ -13,17 +13,26 @@ PASS Hard-rejected re-selected blocked | Selected question is hard-rejected
 PASS Non-blind disclosure missing blocked | Non-blind.Disclosure must be non-empty
 PASS Semantic REVISE blocks issue | semantic review invalid: semantic review Disposition must be PASS
 PASS Options reorder -> different hash (both valid)
-PASS S5 render questionnaire/template; no answer key | S5_RENDERED /tmp/tmpwbov2743/render/case/gen
+PASS S5 render questionnaire/template; no answer key | S5_RENDERED /tmp/tmpe0geq_74/render/case/gen
 PASS Response template header exact | ['Response-ID', 'Question-ID', 'Event-ID', 'Observation-type', 'Answer-status', 'Target-outcome', 'Evidence-use', 'Original-Response-ID', 'notes']
-PASS S6 issue creates ISSUED_PAUSED record | ISSUED_PAUSED /tmp/tmpwbov2743/render/case/gen/issuance.json
+PASS S6 issue creates ISSUED_PAUSED record | ISSUED_PAUSED /tmp/tmpe0geq_74/render/case/gen/issuance.json
 PASS S6 refuses overwrite issuance | issuance.json already exists; refusing overwrite
 PASS S7 responses-all-statuses.tsv -> R2_CLOSED | R2_CLOSED
 PASS S7 responses-unresolved.tsv -> R2_UNRESOLVED | R2_UNRESOLVED
 PASS S7 responses-invalid.tsv -> R2_INVALID | R2_INVALID
-PASS All-statuses counts: A=1,B=0,usable=3,dup=1 | {'Status': 'R2_CLOSED', 'A-Support-Count': 1, 'B-Support-Count': 0, 'Usable-Count': 3, 'Rows': 8, 'Freeze-Unchanged': True, 'R1-Unchanged': True, 'Issuance-ID': 'ISS-C-DEMO-001-R2-01', 'Freeze-Hash': 'sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511', 'Same-Event-Duplicates-Not-Counted': 1, 'Stop-Rule': 'Same Need-ID/observation target only one round; unresolved -> stop; no re-ask.'}
+PASS All-statuses counts: A=1,B=0,usable=3,dup=1 | {'Invocation-Exit': 'R2_CLOSED', 'Case-Lifecycle-State': 'CLOSED', 'Status': 'R2_CLOSED', 'A-Support-Count': 1, 'B-Support-Count': 0, 'Usable-Count': 3, 'Rows': 8, 'Need-Results': [{'Need-ID': 'N-C-DEMO-001-R2-01', 'Status': 'RESOLVED_A', 'A-Support-Count': 1, 'B-Support-Count': 0, 'Valid-Rows': 6}], 'Freeze-Unchanged': True, 'R1-Unchanged': True, 'Issuance-ID': 'ISS-C-DEMO-001-R2-01', 'Freeze-Hash': 'sha256:f791f7f3a9ac7e4250fadeec0dc7848ae3c3479db1127a0cd08821b588cd5511', 'Same-Event-Duplicates-Not-Counted': 1, 'Stop-Rule': 'Same Need-ID/observation target only one round; unresolved -> stop; no re-ask.'}
+PASS All NO_EXPERIENCE -> R2_UNRESOLVED | R2_UNRESOLVED
+PASS S6 waiting can resume: empty not expired -> ISSUED_PAUSED/WAITING_ANSWER | ISSUED_PAUSED
+PASS S7 expired with no responses -> R2_UNRESOLVED | R2_UNRESOLVED
+PASS One Need A-support + another Need NO_EXPERIENCE -> R2_UNRESOLVED (not closed) | R2_UNRESOLVED {'N-C-DEMO-001-R2-01': 'RESOLVED_A', 'N-C-DEMO-001-R2-02': 'UNRESOLVED'}
+PASS Tampered respondent view blocks issue | Respondent view on disk does not match current Freeze Packet; refusing issue
+PASS Retrieve prefers qualified existing qbank question | USE_EXISTING
+PASS No qualified existing -> GENERATE_NEW | GENERATE_NEW
+PASS No qualified existing + no generated -> NO_QUALIFIED_QUESTION | NO_QUALIFIED_QUESTION
+PASS Respondent view hash mismatch blocks S7 | Respondent view hash does not match issuance; blocking S7
 PASS NO_EXPERIENCE cannot support A blocked | response validation failed:
 PASS REFUSED cannot be B support blocked | response validation failed:
 PASS DUPLICATE requires original blocked | response validation failed:
 PASS verify-case S0-S7 PASS + R1/freeze unchanged | R2_CLOSED UNCHANGED
 PASS Packet changed after issuance blocked | invalid packet: Freeze-Hash does not match current canonical payload (got sha256:0191d7d3411850c190f4b1a0e9a58b988340d88764f3bb654a7f0032bb31eedf)
-passed: 27/27
+passed: 36/36

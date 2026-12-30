@@ -9,6 +9,6 @@
   - 语义字段改动必变哈希：题干、Need 级预测、Candidate 级预测、Outcome-Map、Response-Window、Need-ID、Q-Version、Evidence-Type、Non-blind、Stop-Rule、Trigger、R1-Snapshot、Allowed-Responses、Hard-Rejects Note、Selected 顺序
   - 集合数组乱序不改哈希（Candidates/Evidence-Domains/Allowed-Responses/Candidate-Set）；Trigger.Conditions 反序被拒（顺序 1–4 固定）
   - 淘汰题重选、缺失必填、未知顶层、非法 UTC、浮点、非法枚举、候选 Need-ID 悬挂、Selected Q-Version 错配、R1 哈希错、R1 含 R2/Freeze token、Frozen-At 不早于 Start 等均被拒
-- 未覆盖/边界：A/B 预测是否真正有区分力、问题是否诱导/双问、理论桥接、回答是否支持目标 → 语义审查（21.6.8.3），必须独立复核签署，不自动 PASS；多 Need/多版本并列未含在本最小样例；真实答卷/判型验证不在本样例范围。
+- 未覆盖/边界：A/B 预测是否真正有区分力、问题是否诱导/双问、理论桥接、回答是否支持目标 → 语义审查（22.2.8.3），必须独立复核签署，不自动 PASS；多 Need/多版本并列未含在本最小样例；真实答卷/判型验证不在本样例范围。
 
 - **v1.1 变更**：`Options` 展示顺序作为冻结内容（逆序→不同 hash）；Need `Status=frozen_pending_issue`（S5 只冻结待发，S6 另记 issuance）；legacy v1.0 目录保留旧 44/44 与旧哈希作为历史向量。

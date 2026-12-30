@@ -2,6 +2,10 @@ $ python3 typing-ops/unit-21-runtime/u21.py precheck typing-ops/unit-21-samples/
 S0_OK
 exit=0
 
+$ python3 typing-ops/unit-21-runtime/u21.py retrieve typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/freeze-packet.json --qbank-index typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/qbank-index-demo.json --generated typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/freeze-packet.json --out typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/retrieval-log.json
+RETRIEVAL_OK typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated/retrieval-log.json
+exit=0
+
 $ python3 typing-ops/unit-21-runtime/u21.py render ... --outdir typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated
 S5_RENDERED typing-ops/unit-21-samples/U21-003-004-demo/C-DEMO-001/generated
 exit=0

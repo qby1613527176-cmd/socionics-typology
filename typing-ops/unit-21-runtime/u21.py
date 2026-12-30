@@ -198,23 +198,45 @@ def validate_responses(packet, rows):
                 if use != "duplicate_not_counted": errs.append(tag + " DUPLICATE Evidence-use must be duplicate_not_counted")
                 if obs in ("real_past_event", "current_observable_behavior") and not EV.match(evid):
                     errs.append(tag + " DUPLICATE Event-ID must be EV-*")
-    # closure counts
-    count = {"A": 0, "B": 0, "usable": 0, "rows": len(by_id)}
-    for r in by_id.values():
-        st = r.get("Answer-status"); use = r.get("Evidence-use"); out = r.get("Target-outcome")
-        if st in ("ANSWERED_VALID", "PARTIAL", "AMBIGUOUS"): count["usable"] += 1
-        if use == "supporting" and out == "A-Support": count["A"] += 1
-        if use == "supporting" and out == "B-Support": count["B"] += 1
-    if count["A"] > 0 and count["B"] > 0: state = "R2_UNRESOLVED"
-    elif count["A"] > 0 or count["B"] > 0: state = "R2_CLOSED"
-    elif count["usable"] > 0: state = "R2_UNRESOLVED"
-    else: state = "R2_INVALID"
-    return errs, {"Status": state, "A-Support-Count": count["A"], "B-Support-Count": count["B"], "Usable-Count": count["usable"], "Rows": len(by_id)}
+    # per-Need closure (v7.17.7): all frozen Need-IDs are key Needs
+    q_to_need = {q["Question-ID"]: q["Need-ID"] for q in packet["Candidates"] if q["Question-ID"] in qids}
+    need_q = {n["Need-ID"]: [] for n in packet["Need-IDs"]}
+    for s_ in packet["Selected-Questions"]:
+        qid_ = s_["Question-ID"]
+        if qid_ in q_to_need: need_q.setdefault(q_to_need[qid_], []).append(qid_)
+    need_results = []
+    totalA = totalB = usable = 0
+    for nid, qlist in need_q.items():
+        evA, evB = set(), set()
+        rows_need = 0
+        for rid, r in by_id.items():
+            if r.get("Question-ID") not in qlist: continue
+            st = r.get("Answer-status"); out = r.get("Target-outcome"); use = r.get("Evidence-use")
+            if st in ("ANSWERED_VALID", "PARTIAL", "AMBIGUOUS", "NO_EXPERIENCE", "REFUSED", "NO_RESPONSE"): rows_need += 1
+            if st in ("ANSWERED_VALID", "PARTIAL", "AMBIGUOUS"): usable += 1
+            key = r.get("Event-ID") if r.get("Event-ID") != "N/A" else "RID:" + rid
+            if use == "supporting" and out == "A-Support": evA.add(key)
+            if use == "supporting" and out == "B-Support": evB.add(key)
+        a, b = len(evA), len(evB)
+        totalA += a; totalB += b
+        if a > 0 and b == 0: nst = "RESOLVED_A"
+        elif b > 0 and a == 0: nst = "RESOLVED_B"
+        else: nst = "UNRESOLVED"
+        need_results.append({"Need-ID": nid, "Status": nst, "A-Support-Count": a, "B-Support-Count": b, "Valid-Rows": rows_need})
+    nrows = len(by_id)
+    non_invalid = [r for r in by_id.values() if r.get("Answer-status") != "INVALID"]
+    if nrows > 0 and not non_invalid:
+        state = "R2_INVALID"; lifecycle = "INVALID"
+    elif all(x["Status"] in ("RESOLVED_A", "RESOLVED_B") for x in need_results):
+        state = "R2_CLOSED"; lifecycle = "CLOSED"
+    else:
+        state = "R2_UNRESOLVED"; lifecycle = "UNRESOLVED"
+    return errs, {"Status": state, "Invocation-Exit": state, "Case-Lifecycle-State": lifecycle, "A-Support-Count": totalA, "B-Support-Count": totalB, "Usable-Count": usable, "Rows": nrows, "Need-Results": need_results}
 
 
 def validate_issuance(packet, r1, iss):
     errs = []
-    req = ["Issuance-Schema-Version", "Issuance-ID", "Case-Local-ID", "Round", "Freeze-Hash", "R1-Snapshot-SHA256", "Issued-At", "Issued-By", "Channel", "State", "Semantic-Review-ID", "Semantic-Review-SHA256"]
+    req = ["Issuance-Schema-Version", "Issuance-ID", "Case-Local-ID", "Round", "Freeze-Hash", "R1-Snapshot-SHA256", "Respondent-View-SHA256", "External-Delivery-Status", "External-Delivery-Receipt-SHA256", "Issued-At", "Issued-By", "Channel", "State", "Case-Lifecycle-State", "Semantic-Review-ID", "Semantic-Review-SHA256"]
     for k in req:
         if k not in iss: errs.append("issuance missing " + k)
     if errs: return errs
@@ -225,6 +247,11 @@ def validate_issuance(packet, r1, iss):
     if not utc(iss["Issued-At"]): errs.append("issuance Issued-At must be UTC")
     elif utc(packet["Frozen-At"]) and iss["Issued-At"] < packet["Frozen-At"]: errs.append("Issued-At before Frozen-At")
     if iss["State"] != "ISSUED_PAUSED": errs.append("issuance State must be ISSUED_PAUSED")
+    if iss.get("Case-Lifecycle-State") != "WAITING_ANSWER": errs.append("issuance Case-Lifecycle-State must be WAITING_ANSWER")
+    if not (isinstance(iss.get("Respondent-View-SHA256"), str) and re.match(r"^sha256:[0-9a-f]{64}$", iss["Respondent-View-SHA256"])): errs.append("issuance Respondent-View-SHA256 required")
+    if iss.get("External-Delivery-Status") not in ("NOT_VERIFIED", "VERIFIED"): errs.append("issuance External-Delivery-Status invalid")
+    elif iss.get("External-Delivery-Status") == "VERIFIED" and not (isinstance(iss.get("External-Delivery-Receipt-SHA256"), str) and re.match(r"^sha256:[0-9a-f]{64}$", iss["External-Delivery-Receipt-SHA256"])): errs.append("VERIFIED delivery requires receipt sha256")
+    elif iss.get("External-Delivery-Status") == "NOT_VERIFIED" and iss.get("External-Delivery-Receipt-SHA256") != "": errs.append("NOT_VERIFIED delivery must have empty receipt")
     if not iss["Semantic-Review-ID"] or not (isinstance(iss["Semantic-Review-SHA256"], str) and re.match(r"^sha256:[0-9a-f]{64}$", iss["Semantic-Review-SHA256"])): errs.append("issuance semantic review ID/hash required")
     if not iss["Issuance-ID"] or not iss["Issued-By"] or not iss["Channel"]: errs.append("issuance ID/by/channel required")
     return errs
@@ -276,7 +303,24 @@ def cmd_issue(a):
     outdir = Path(a.outdir); outdir.mkdir(parents=True, exist_ok=True)
     out = outdir / "issuance.json"
     if out.exists(): print("issuance.json already exists; refusing overwrite"); return 1
-    iss = {"Issuance-Schema-Version": "1.0", "Issuance-ID": "ISS-%s-%s-01" % (p["Case-Local-ID"], p["Round"]), "Case-Local-ID": p["Case-Local-ID"], "Round": p["Round"], "Freeze-Hash": F.freeze_hash(p), "R1-Snapshot-SHA256": "sha256:" + hashlib.sha256(r1).hexdigest(), "Issued-At": a.issued_at, "Issued-By": a.issuer, "Channel": a.channel, "State": "ISSUED_PAUSED", "Freeze-Packet-Status-At-Issue": "frozen_pending_issue", "Semantic-Review-ID": sr["Review-ID"], "Semantic-Review-SHA256": "sha256:" + hashlib.sha256(sr_bytes).hexdigest()}
+    # never trust a stale/hand-edited respondent view: regenerate from current packet and compare
+    view_bytes = render_questionnaire(p).encode("utf-8")
+    view_path = outdir / "respondent-questionnaire.md"
+    if view_path.exists() and view_path.read_bytes() != view_bytes:
+        print("Respondent view on disk does not match current Freeze Packet; refusing issue"); return 1
+    if getattr(a, "view", None):
+        if Path(a.view).read_bytes() != view_bytes:
+            print("--view content does not match regenerated respondent view; refusing issue"); return 1
+    view_path.write_bytes(view_bytes)
+    view_sha = "sha256:" + hashlib.sha256(view_bytes).hexdigest()
+    if getattr(a, "delivery_verified", False):
+        receipt = getattr(a, "delivery_receipt", "") or ""
+        if not re.match(r"^sha256:[0-9a-f]{64}$", receipt):
+            print("--delivery-verified requires --delivery-receipt sha256:<64hex>"); return 1
+        ext_status, ext_receipt = "VERIFIED", receipt
+    else:
+        ext_status, ext_receipt = "NOT_VERIFIED", ""
+    iss = {"Issuance-Schema-Version": "1.0", "Issuance-ID": "ISS-%s-%s-01" % (p["Case-Local-ID"], p["Round"]), "Case-Local-ID": p["Case-Local-ID"], "Round": p["Round"], "Freeze-Hash": F.freeze_hash(p), "R1-Snapshot-SHA256": "sha256:" + hashlib.sha256(r1).hexdigest(), "Respondent-View-SHA256": view_sha, "External-Delivery-Status": ext_status, "External-Delivery-Receipt-SHA256": ext_receipt, "Issued-At": a.issued_at, "Issued-By": a.issuer, "Channel": a.channel, "State": "ISSUED_PAUSED", "Case-Lifecycle-State": "WAITING_ANSWER", "Freeze-Packet-Status-At-Issue": "frozen_pending_issue", "Semantic-Review-ID": sr["Review-ID"], "Semantic-Review-SHA256": "sha256:" + hashlib.sha256(sr_bytes).hexdigest()}
     errs = validate_issuance(p, r1, iss)
     if errs: print("issuance invalid: " + "; ".join(errs)); return 1
     out.write_text(json.dumps(iss, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -289,18 +333,27 @@ def cmd_respond(a):
     iss = rd_json(a.issuance); errs = validate_issuance(p, r1, iss)
     if errs: print("invalid issuance: " + "; ".join(errs)); return 1
     if iss["Freeze-Hash"] != F.freeze_hash(p): print("Freeze-Hash changed after issuance"); return 1
+    if getattr(a, "view", None):
+        if "sha256:" + hashlib.sha256(Path(a.view).read_bytes()).hexdigest() != iss.get("Respondent-View-SHA256"):
+            print("Respondent view hash does not match issuance; blocking S7"); return 1
     rows, errs = read_responses(a.responses)
     if errs: print("\n".join(errs)); return 1
+    outdir = Path(a.outdir); outdir.mkdir(parents=True, exist_ok=True)
+    if len(rows) == 0 and not getattr(a, "expired", False):
+        waiting = {"Invocation-Exit": "ISSUED_PAUSED", "Case-Lifecycle-State": "WAITING_ANSWER", "Status": "ISSUED_PAUSED", "Rows": 0, "Need-Results": [], "Freeze-Unchanged": True, "R1-Unchanged": True, "Issuance-ID": iss["Issuance-ID"], "Freeze-Hash": F.freeze_hash(p)}
+        (outdir / "closure.json").write_text(json.dumps(waiting, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("ISSUED_PAUSED waiting for real responses"); return 0
     errs, summary = validate_responses(p, rows)
     if errs: print("response validation failed:\n" + "\n".join(errs[:20])); return 1
-    outdir = Path(a.outdir); outdir.mkdir(parents=True, exist_ok=True)
+    if getattr(a, "expired", False) and len(rows) == 0:
+        summary["Status"] = "R2_UNRESOLVED"; summary["Invocation-Exit"] = "R2_UNRESOLVED"; summary["Case-Lifecycle-State"] = "UNRESOLVED"
     with open(outdir / "r2-diff.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t"); w.writerow(RC + ["Counted", "Count-Reason"])
         for r in rows:
             counted = "YES" if r["Evidence-use"] == "supporting" else "NO"
             reason = "supporting" if counted == "YES" else r["Evidence-use"]
             w.writerow([r[c] for c in RC] + [counted, reason])
-    closure = {"Status": summary["Status"], "A-Support-Count": summary["A-Support-Count"], "B-Support-Count": summary["B-Support-Count"], "Usable-Count": summary["Usable-Count"], "Rows": summary["Rows"], "Freeze-Unchanged": True, "R1-Unchanged": True, "Issuance-ID": iss["Issuance-ID"], "Freeze-Hash": F.freeze_hash(p), "Same-Event-Duplicates-Not-Counted": sum(1 for r in rows if r["Answer-status"] == "DUPLICATE"), "Stop-Rule": "Same Need-ID/observation target only one round; unresolved -> stop; no re-ask."}
+    closure = {"Invocation-Exit": summary["Invocation-Exit"], "Case-Lifecycle-State": summary["Case-Lifecycle-State"], "Status": summary["Status"], "A-Support-Count": summary["A-Support-Count"], "B-Support-Count": summary["B-Support-Count"], "Usable-Count": summary["Usable-Count"], "Rows": summary["Rows"], "Need-Results": summary["Need-Results"], "Freeze-Unchanged": True, "R1-Unchanged": True, "Issuance-ID": iss["Issuance-ID"], "Freeze-Hash": F.freeze_hash(p), "Same-Event-Duplicates-Not-Counted": sum(1 for r in rows if r["Answer-status"] == "DUPLICATE"), "Stop-Rule": "Same Need-ID/observation target only one round; unresolved -> stop; no re-ask."}
     (outdir / "closure.json").write_text(json.dumps(closure, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(summary["Status"]); return 0
 
@@ -323,25 +376,30 @@ def cmd_verify_case(a):
     p = rd_json(pfile); r1 = rfile.read_bytes(); errs = check(p, r1)
     if errs: print("S5 INVALID: " + "; ".join(errs[:5])); return 1
     if not all(n.get("Status") == "frozen_pending_issue" for n in p["Need-IDs"]): print("S5 invalid status"); return 1
-    # S5 render
-    (out / "respondent-questionnaire.md").write_text(render_questionnaire(p), encoding="utf-8")
+    view_bytes = render_questionnaire(p).encode("utf-8")
+    iss_path = out / "issuance.json"
+    if iss_path.exists():
+        iss = rd_json(iss_path); errs = validate_issuance(p, r1, iss)
+        if errs: print("S6 invalid: " + "; ".join(errs)); return 1
+        if iss.get("Respondent-View-SHA256") != "sha256:" + hashlib.sha256(view_bytes).hexdigest():
+            print("Respondent view hash does not match issuance; refusing"); return 1
+    view_path = out / "respondent-questionnaire.md"
+    if view_path.exists() and view_path.read_bytes() != view_bytes:
+        print("Respondent view on disk was modified; refusing"); return 1
+    view_path.write_bytes(view_bytes)
     with open(out / "response-template.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=RC, delimiter="\t"); w.writeheader(); w.writerows(response_template_tsv(p))
-    # S6 issue (always in outdir; do not overwrite)
     sr_path = case / "semantic-review.json"
     if not sr_path.exists(): print("semantic-review.json missing (independent signed review required)"); return 1
     sr = rd_json(sr_path); sr_bytes = sr_path.read_bytes(); errs = validate_semantic_review(p, sr, sr_bytes)
     if errs: print("semantic review invalid: " + "; ".join(errs[:8])); return 1
-    iss_path = out / "issuance.json"
     if not iss_path.exists():
-        iss = {"Issuance-Schema-Version": "1.0", "Issuance-ID": "ISS-%s-%s-01" % (p["Case-Local-ID"], p["Round"]), "Case-Local-ID": p["Case-Local-ID"], "Round": p["Round"], "Freeze-Hash": F.freeze_hash(p), "R1-Snapshot-SHA256": "sha256:" + hashlib.sha256(r1).hexdigest(), "Issued-At": a.issued_at, "Issued-By": "DEMO-ISSUER", "Channel": "async_text", "State": "ISSUED_PAUSED", "Freeze-Packet-Status-At-Issue": "frozen_pending_issue", "Semantic-Review-ID": sr["Review-ID"], "Semantic-Review-SHA256": "sha256:" + hashlib.sha256(sr_bytes).hexdigest()}
+        iss = {"Issuance-Schema-Version": "1.0", "Issuance-ID": "ISS-%s-%s-01" % (p["Case-Local-ID"], p["Round"]), "Case-Local-ID": p["Case-Local-ID"], "Round": p["Round"], "Freeze-Hash": F.freeze_hash(p), "R1-Snapshot-SHA256": "sha256:" + hashlib.sha256(r1).hexdigest(), "Respondent-View-SHA256": "sha256:" + hashlib.sha256(view_bytes).hexdigest(), "External-Delivery-Status": "NOT_VERIFIED", "External-Delivery-Receipt-SHA256": "", "Issued-At": a.issued_at, "Issued-By": "DEMO-ISSUER", "Channel": "async_text", "State": "ISSUED_PAUSED", "Case-Lifecycle-State": "WAITING_ANSWER", "Freeze-Packet-Status-At-Issue": "frozen_pending_issue", "Semantic-Review-ID": sr["Review-ID"], "Semantic-Review-SHA256": "sha256:" + hashlib.sha256(sr_bytes).hexdigest()}
         errs = validate_issuance(p, r1, iss)
         if errs: print("S6 invalid: " + "; ".join(errs)); return 1
         iss_path.write_text(json.dumps(iss, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
-        iss = rd_json(iss_path); errs = validate_issuance(p, r1, iss)
-        if errs: print("S6 invalid: " + "; ".join(errs)); return 1
-    # S7
+        iss = rd_json(iss_path)
     rows, errs = read_responses(resp)
     if errs: print("\n".join(errs)); return 1
     errs, summary = validate_responses(p, rows)
@@ -351,13 +409,37 @@ def cmd_verify_case(a):
         for r in rows:
             counted = "YES" if r["Evidence-use"] == "supporting" else "NO"
             w.writerow([r[c] for c in RC] + [counted, "supporting" if counted == "YES" else r["Evidence-use"]])
-    closure = {"Status": summary["Status"], "A-Support-Count": summary["A-Support-Count"], "B-Support-Count": summary["B-Support-Count"], "Usable-Count": summary["Usable-Count"], "Rows": summary["Rows"], "Freeze-Unchanged": True, "R1-Unchanged": True, "Issuance-ID": iss["Issuance-ID"], "Freeze-Hash": F.freeze_hash(p), "Same-Event-Duplicates-Not-Counted": sum(1 for r in rows if r["Answer-status"] == "DUPLICATE")}
+    closure = {"Invocation-Exit": summary["Invocation-Exit"], "Case-Lifecycle-State": summary["Case-Lifecycle-State"], "Status": summary["Status"], "A-Support-Count": summary["A-Support-Count"], "B-Support-Count": summary["B-Support-Count"], "Usable-Count": summary["Usable-Count"], "Rows": summary["Rows"], "Need-Results": summary["Need-Results"], "Freeze-Unchanged": True, "R1-Unchanged": True, "Issuance-ID": iss["Issuance-ID"], "Freeze-Hash": F.freeze_hash(p), "Same-Event-Duplicates-Not-Counted": sum(1 for r in rows if r["Answer-status"] == "DUPLICATE")}
     (out / "closure.json").write_text(json.dumps(closure, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     after = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (pfile, rfile)}
     unchanged = before == after
-    rep = {"Stage-Sequence": ["S0", "S5", "S6", "S7"], "S0": "PASS", "S5": "PASS", "S6": "ISSUED_PAUSED", "S7": summary["Status"], "R1-And-Freeze-Unchanged": unchanged, "Freeze-Hash": F.freeze_hash(p), "Outcome": summary}
+    rep = {"Stage-Sequence": ["S0", "S5", "S6", "S7"], "S0": "PASS", "S5": "PASS", "S6": "ISSUED_PAUSED", "S7": summary["Status"], "Invocation-Exit": summary["Invocation-Exit"], "Case-Lifecycle-State": summary["Case-Lifecycle-State"], "R1-And-Freeze-Unchanged": unchanged, "Freeze-Hash": F.freeze_hash(p), "Need-Results": summary["Need-Results"], "Outcome": summary}
     (out / "verify-report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(summary["Status"], "UNCHANGED" if unchanged else "CHANGED"); return 0 if unchanged else 1
+
+
+def cmd_retrieve(a):
+    p = rd_json(a.packet); idx = rd_json(a.qbank_index); gen = rd_json(a.generated) if getattr(a, "generated", None) else {"Candidates": []}
+    entries = idx.get("Entries", [])
+    gen_cands = gen.get("Candidates", [])
+    results = []
+    any_missing = False
+    for n in p.get("Need-IDs", []):
+        nid = n["Need-ID"]
+        matched = [e for e in entries if e.get("Fit") == "qualified" and nid in e.get("Reviewed-Need-IDs", [])]
+        excluded = [e for e in entries if nid in e.get("Reviewed-Need-IDs", []) and e.get("Fit") != "qualified"]
+        if matched:
+            decision = "USE_EXISTING"; used = [{"Question-ID": e["Question-ID"], "Q-Version": e["Q-Version"], "Source": "qbank"} for e in matched]
+        else:
+            g = [c for c in gen_cands if c.get("Need-ID") == nid]
+            if g:
+                decision = "GENERATE_NEW"; used = [{"Question-ID": c["Question-ID"], "Q-Version": c["Q-Version"], "Source": "generated"} for c in g]
+            else:
+                decision = "NO_QUALIFIED_QUESTION"; used = []; any_missing = True
+        results.append({"Need-ID": nid, "Decision": decision, "Matched-Existing": used, "Excluded-Existing": [{"Question-ID": e["Question-ID"], "Q-Version": e["Q-Version"], "Reason": e.get("Reason", "")} for e in excluded]})
+    log = {"Retrieval-Schema-Version": "1.0", "Case-Local-ID": p["Case-Local-ID"], "Round": p["Round"], "Qbank-Version": idx.get("Qbank-Version", "unknown"), "Qbank-Index-Scope": idx.get("Scope", "unspecified"), "Note": "qualification requires specific Need-ID review; D01-D32 label match alone is not qualification", "Need-Results": results}
+    out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("NO_QUALIFIED_QUESTION" if any_missing else "RETRIEVAL_OK", out); return 3 if any_missing else 0
 
 
 def main():
@@ -366,10 +448,11 @@ def main():
     p = sub.add_parser("precheck"); p.add_argument("packet"); p.add_argument("--r1"); p.set_defaults(fn=cmd_precheck)
     p = sub.add_parser("validate"); p.add_argument("packet"); p.add_argument("--r1"); p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("render"); p.add_argument("packet"); p.add_argument("--r1", required=True); p.add_argument("--outdir", required=True); p.set_defaults(fn=cmd_render)
-    p = sub.add_parser("issue"); p.add_argument("packet"); p.add_argument("--r1", required=True); p.add_argument("--semantic-review", required=True); p.add_argument("--outdir", required=True); p.add_argument("--issued-at", required=True); p.add_argument("--issuer", default="DEMO-ISSUER"); p.add_argument("--channel", default="async_text"); p.set_defaults(fn=cmd_issue)
-    p = sub.add_parser("respond"); p.add_argument("packet"); p.add_argument("--r1", required=True); p.add_argument("--issuance", required=True); p.add_argument("--responses", required=True); p.add_argument("--outdir", required=True); p.set_defaults(fn=cmd_respond)
+    p = sub.add_parser("issue"); p.add_argument("packet"); p.add_argument("--r1", required=True); p.add_argument("--semantic-review", required=True); p.add_argument("--outdir", required=True); p.add_argument("--issued-at", required=True); p.add_argument("--issuer", default="DEMO-ISSUER"); p.add_argument("--channel", default="async_text"); p.add_argument("--view"); p.add_argument("--delivery-verified", action="store_true"); p.add_argument("--delivery-receipt", default=""); p.set_defaults(fn=cmd_issue)
+    p = sub.add_parser("respond"); p.add_argument("packet"); p.add_argument("--r1", required=True); p.add_argument("--issuance", required=True); p.add_argument("--responses", required=True); p.add_argument("--outdir", required=True); p.add_argument("--view"); p.add_argument("--expired", action="store_true"); p.set_defaults(fn=cmd_respond)
     p = sub.add_parser("select"); p.add_argument("packet"); p.add_argument("--r1"); p.set_defaults(fn=cmd_select)
     p = sub.add_parser("verify-case"); p.add_argument("case"); p.add_argument("--outdir"); p.add_argument("--issued-at", default="2026-12-29T03:45:00Z"); p.set_defaults(fn=cmd_verify_case)
+    p = sub.add_parser("retrieve"); p.add_argument("packet"); p.add_argument("--qbank-index", required=True); p.add_argument("--generated"); p.add_argument("--out", required=True); p.set_defaults(fn=cmd_retrieve)
     a = ap.parse_args(); sys.exit(a.fn(a))
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+{
+  "Qbank-Version": "demo-index-match",
+  "Scope": "fictional demo index; qualified existing question",
+  "Entries": [
+    {
+      "Question-ID": "Q-QB-001",
+      "Q-Version": "1",
+      "Reviewed-Need-IDs": [
+        "N-C-DEMO-001-R2-01"
+      ],
+      "Fit": "qualified",
+      "Reason": "a/b predictions differ on the frozen target",
+      "Target-Observation": "first ten minutes after interruption"
+    }
+  ]
+}
