@@ -4,10 +4,16 @@
 set -euo pipefail
 DOC="${1:?doc}"; PAT="${2:?heading regex}"; MODE="${3:-text}"
 awk -v pat="$PAT" -v mode="$MODE" '
-  BEGIN{ f=0; start=0; n=0 }
+  BEGIN{ f=0; start=0; n=0; mlvl=0 }
   {
-    if (f==0 && $0 ~ pat) { f=1; start=NR; print_start=NR }
-    else if (f==1 && ($0 ~ /^## / || $0 ~ /^# /)) {
+    lvl=0
+    if ($0 ~ /^# /) lvl=1
+    else if ($0 ~ /^## /) lvl=2
+    else if ($0 ~ /^### /) lvl=3
+    else if ($0 ~ /^#### /) lvl=4
+    else if ($0 ~ /^##### /) lvl=5
+    if (f==0 && $0 ~ pat) { f=1; start=NR; mlvl=lvl }
+    else if (f==1 && lvl>0 && lvl<=mlvl) {
       if (mode=="lines") { print start "-" (NR-1); } else { exit }
       exit
     }
